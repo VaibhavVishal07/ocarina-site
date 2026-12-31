@@ -197,7 +197,7 @@ async function start() {
 
   const beats = [...film.querySelectorAll(".beat")].map(node => ({ node, from: +node.dataset.from, to: +node.dataset.to }));
   const head = film.querySelector(".lead"), sky = film.querySelector(".sky"), night = film.querySelector(".night"), flare = film.querySelector(".flare");
-  const items = [...film.querySelectorAll(".night-list .task")], clock = film.querySelector(".huge.clock"), flat_ = film.querySelector(".huge.empty"), half = clock.querySelector("small"), digits = clock.querySelector("span");
+  const items = [...film.querySelectorAll(".night-list .task")], state = film.querySelector(".huge.state"), flat_ = film.querySelector(".huge.empty");
   const eye = new THREE.Vector3(), aim = new THREE.Vector3(), up = new THREE.Vector3(), glassEye = new THREE.Vector3(), glassAim = new THREE.Vector3(), glassUp = new THREE.Vector3(), corner = new THREE.Vector3();
   let width = 0, height = 0, t = 0, goal = 0, played = 0, intro = 0, px = 0, py = 0, mx = 0, my = 0, running = false, seen = false, free = [], headEnd = 0;
 
@@ -256,11 +256,11 @@ async function start() {
       const show = Math.min(clamp((t - b.from) / .16), clamp((b.to - t) / .14));
       b.node.style.opacity = show; b.node.style.visibility = show > 0 ? "visible" : "hidden"; b.node.style.setProperty("--in", `${(1 - ease(show)) * (t < (b.from + b.to) / 2 ? 46 : -30)}px`);
     });
-    const hour = clamp((t - 3.72) / 1.02), minutes = Math.floor(23 * 60 + 42 + hour * 106) % 1440, h = Math.floor(minutes / 60), face_ = `${h % 12 || 12}:${String(minutes % 60).padStart(2, "0")}`;
-    if (digits.textContent !== face_) { digits.textContent = face_; half.textContent = h < 12 ? "AM" : "PM"; }
+    const work = clamp((t - 3.72) / 1.02), word = work > .98 ? "Done" : "Working";
+    if (state.textContent !== word) state.textContent = word;
     const big = (node, from, to, t0) => { const show = span(t, from, from + .28) * (1 - span(t, to - .22, to)); node.style.opacity = show; node.style.visibility = show > 0 ? "visible" : "hidden"; node.style.transform = `translate3d(${mx * 18}px,${(t0 - t) * height * .09}px,0) scale(${mix(1.14, 1, span(t, from, from + .5))})`; };
-    big(clock, 3.3, 5.1, 4.2); big(flat_, 5.66, 6.56, 6.1);
-    items.forEach((item, i) => item.classList.toggle("done", hour > (i + 1) / items.length - .02));
+    big(state, 3.3, 5.1, 4.2); big(flat_, 5.66, 6.56, 6.1);
+    items.forEach((item, i) => item.classList.toggle("done", work > (i + 1) / items.length - .02));
     renderer.render(scene, camera);
   }
 

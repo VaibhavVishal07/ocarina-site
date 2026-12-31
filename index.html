@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ocarina</title>
 <link rel="canonical" href="https://get-ocarina.vercel.app/">
-<meta name="description" content="Ocarina is a friendly Mac terminal for Claude Code, Codex and Gemini. Shut the lid and your agent keeps working. If your Mac switches off, your tabs and Claude chats come back.">
+<meta name="description" content="Ocarina is a friendly Mac terminal for Claude Code, Codex and Gemini. Your agent keeps working when you shut the lid, and your tabs come back if your Mac switches off.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1c5270">
 <meta property="og:title" content="Ocarina">
-<meta property="og:description" content="Your friendly terminal. Shut the lid and your agent keeps working.">
+<meta property="og:description" content="A Mac terminal for Claude Code, Codex and Gemini.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://get-ocarina.vercel.app/">
 <meta property="og:image" content="https://get-ocarina.vercel.app/og.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ocarina">
-<meta name="twitter:description" content="Your friendly terminal. Shut the lid and your agent keeps working.">
+<meta name="twitter:description" content="A Mac terminal for Claude Code, Codex and Gemini.">
 <meta name="twitter:image" content="https://get-ocarina.vercel.app/og.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
@@ -109,10 +109,11 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 .live .beat { position: absolute; z-index: 3; left: var(--at, 50%); bottom: clamp(20px, 4svh, 40px); width: min(880px, 100% - 48px); padding: 24px 30px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px 36px; align-items: center; opacity: 0; visibility: hidden; transform: translate3d(-50%, var(--in, 0px), 0); }
 .live .beat h2 { font-size: clamp(24px, 2.3vw, 34px); } .live .beat p { margin: 0; font-size: 17px; }
 .live .beat.reading { background: linear-gradient(170deg, rgba(30,52,66,.82), rgba(17,33,44,.86)); width: min(760px, 100% - 48px); }
-/* The time, and the battery, as big as the room. The laptop stands in front. */
+/* What the agent is doing, and the battery, as big as the room. The laptop stands in front. */
 .huge { display: none; } .live .huge { display: block; position: absolute; z-index: 0; inset: clamp(64px, 11svh, 120px) 0 auto; text-align: center; font-weight: 500; font-size: min(23vw, 42svh); line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; opacity: 0; visibility: hidden; white-space: nowrap; color: transparent; background: linear-gradient(180deg, #fff 8%, rgba(140,200,230,.42) 92%); background-clip: text; -webkit-background-clip: text; will-change: transform; }
-.huge small { font-size: .26em; letter-spacing: -.02em; margin-left: .18em; } .live .huge.empty { font-size: min(47vw, 84svh); top: 0; background-image: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.06)); }
-.live .night-list { display: flex; justify-content: space-between; gap: 20px; grid-column: 1 / -1; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14); font-size: 15px; }
+.live .huge.state { font-size: min(21vw, 40svh); padding-bottom: .12em; } .night-list .setting { --u: 1.1px; display: flex; align-items: center; gap: 12px; font-weight: 500; } .night-list .mini { margin: 0; }
+.live .huge.empty { font-size: min(47vw, 84svh); top: 0; background-image: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.06)); }
+.live .night-list { display: flex; white-space: nowrap; justify-content: space-between; gap: 20px; grid-column: 1 / -1; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14); font-size: 15px; }
 .night-list .task { padding: 0; gap: 11px; align-items: center; color: rgba(255,255,255,.72); font-weight: 400; }
 .night-list .tick { width: 17px; height: 17px; margin: 0; font-size: 11px; background: none; border: 2px dotted var(--accent); transition: background-color .3s; } .night-list .tick .i { opacity: 0; }
 .night-list .done { color: #fff; } .night-list .done .tick { background: #fff; border: 0; } .night-list .done .tick .i { opacity: 1; }
@@ -248,7 +249,7 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
   .live .film { height: 860vh; height: 860svh; }
   .live .beat, .live .beat.reading { bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; width: min(560px, 100% - 32px); padding: 20px 22px 22px; grid-template-columns: 1fr; gap: 8px; }
   .live .beat h2 { font-size: clamp(24px, 6.4vw, 34px); } .live .beat p { font-size: 16px; }
-  .live .night-list { flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 13px; font-size: 14.5px; } .live .huge { font-size: 27vw; top: 11svh; } .live .huge.empty { font-size: 62vw; top: 9svh; } .live .film .night { background: radial-gradient(90% 26% at 50% 46%, rgba(35,104,143,.6), rgba(18,60,86,.24) 55%, transparent); }
+  .live .night-list { flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 13px; font-size: 14.5px; } .live .huge.state { font-size: 23vw; top: 12svh; } .live .huge.empty { font-size: 62vw; top: 9svh; } .live .film .night { background: radial-gradient(90% 26% at 50% 46%, rgba(35,104,143,.6), rgba(18,60,86,.24) 55%, transparent); }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); } .nav { gap: 18px; } .nav .opt { display: none; }
@@ -264,7 +265,7 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
   .ways thead th { font-size: 21px; padding-bottom: 18px; } .ways img { height: 120px; margin: -50px 0 14px; }
 }
 @media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) {
-  .live .lead { top: 84px; } .live .lead h1 { font-size: 36px; } .live .beat, .live .beat.reading { width: min(700px, 100% - 32px); grid-template-columns: 1fr 1.3fr; padding: 12px 18px; bottom: 10px; } .live .beat h2 { font-size: 19px; } .live .beat p { font-size: 13.5px; line-height: 1.35; } .live .night-list { display: none; } .live .huge { font-size: 40svh; top: 6svh; } .live .huge.empty { font-size: 80svh; top: 0; }
+  .live .lead { top: 84px; } .live .lead h1 { font-size: 36px; } .live .beat, .live .beat.reading { width: min(700px, 100% - 32px); grid-template-columns: 1fr 1.3fr; padding: 12px 18px; bottom: 10px; } .live .beat h2 { font-size: 19px; } .live .beat p { font-size: 13.5px; line-height: 1.35; } .live .night-list { display: none; } .live .huge.state { font-size: 36svh; top: 7svh; } .live .huge.empty { font-size: 80svh; top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
@@ -304,12 +305,12 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
     <div class="light sky" aria-hidden="true"></div>
     <div class="night" aria-hidden="true"></div>
     <div class="flare" aria-hidden="true"></div>
-    <div class="huge clock" aria-hidden="true"><span>11:42</span><small>PM</small></div>
+    <div class="huge state" aria-hidden="true">Working</div>
     <div class="huge empty" aria-hidden="true">0%</div>
     <canvas aria-hidden="true"></canvas>
     <div class="lead">
       <h1>Your friendly terminal.</h1>
-      <p class="sub">Run Claude Code, Codex or Gemini on your Mac. Shut the lid and your agent keeps working. Switch off and your tabs and Claude chats come back.</p>
+      <p class="sub">Run Claude Code, Codex or Gemini on your Mac. Your agent keeps working when you shut the lid, and your tabs come back if your Mac switches off.</p>
       <div class="acts">
         <a class="get big" href="https://github.com/VaibhavVishal07/Ocarina-Terminal/releases/latest/download/Ocarina-macOS-universal.zip">Download for Mac</a>
         <span>Free and open source, macOS 14 and later</span>
@@ -318,17 +319,18 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
     <div class="wrap">
       <div class="stage flat" data-win></div>
       <div class="beats">
-        <div class="beat glass reading" style="--at:min(60%, 100% - 404px)" data-from=".9" data-to="1.5"><h2>Your chats, by name</h2><p>Each one is named after what you asked for. Pin the ones you use every day to the top.</p></div>
-        <div class="beat glass reading" data-from="1.52" data-to="2.04"><h2>The agent, at work</h2><p>Claude Code, Codex or Gemini, with the account you already have.</p></div>
-        <div class="beat glass reading" style="--at:max(40%, 404px)" data-from="2.06" data-to="2.6"><h2>What it’s doing, in plain words</h2><p>What’s in progress, what’s finished, and when. No log to read.</p></div>
-        <div class="beat glass" data-from="3.5" data-to="5.05"><h2>Shut at 11:42. Done by 1:28.</h2><p>Turn on “Awake on Lid Closed” and the Mac stays awake while it’s shut. On battery it still sleeps at 10%.</p>
+        <div class="beat glass reading" style="--at:min(60%, 100% - 404px)" data-from=".9" data-to="1.5"><h2>See all your chats on the left</h2><p>Ocarina names each chat after what you asked for. Pin the ones you use every day.</p></div>
+        <div class="beat glass reading" data-from="1.52" data-to="2.04"><h2>Talk to your agent here</h2><p>Use Claude Code, Codex or Gemini with the account you already have.</p></div>
+        <div class="beat glass reading" style="--at:max(40%, 404px)" data-from="2.06" data-to="2.6"><h2>Check its progress here</h2><p>The Tasks panel lists what you asked Claude to do and what it has finished.</p></div>
+        <div class="beat glass" data-from="3.5" data-to="5.05"><h2>Your agent works with the lid shut</h2><p>Turn on “Awake on Lid Closed”, then shut your Mac. Your agent keeps working. On battery, the Mac sleeps at 10%.</p>
           <div class="night-list" aria-hidden="true">
-            <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i>Test every page on a phone</div>
-            <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i>Update the shipping cost too</div>
-            <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i>Fix the total on the checkout page</div>
+            <div class="setting">Awake on Lid Closed<i class="mini on"></i></div>
+            <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i>Test on a phone</div>
+            <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i>Update the shipping cost</div>
+            <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i>Fix the cart total</div>
           </div></div>
-        <div class="beat glass" data-from="5.68" data-to="6.5"><h2>Your Mac switched off? Don’t worry.</h2><p>A dead battery, a crash, a forced restart. Ocarina writes your tabs to disk as you work, so there’s nothing to save.</p></div>
-        <div class="beat glass reading" data-from="6.95" data-to="9.5"><h2>Open it and carry on</h2><p>The same tabs reopen. Claude chats pick up from where they stopped, and plain terminals show what was last on screen.</p></div>
+        <div class="beat glass" data-from="5.68" data-to="6.5"><h2>Your tabs are saved if your Mac switches off</h2><p>Ocarina saves them while you work, so you keep them after a dead battery, a crash or a restart.</p></div>
+        <div class="beat glass reading" data-from="6.95" data-to="9.5"><h2>Open Ocarina and your tabs come back</h2><p>Continue each Claude chat from its last message. Other terminals show the text that was on screen.</p></div>
       </div>
     </div>
   </div>
@@ -336,17 +338,17 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
 
 <section class="saved">
   <div class="wrap">
-    <h2>Walk away whenever you like</h2>
-    <p class="sub">What happens to your work when you shut the Mac, and when it shuts down on you.</p>
+    <h2>Lid shut or switched off</h2>
+    <p class="sub">What happens to your tabs, chats and commands in each case.</p>
     <div class="ways glass"><table>
       <colgroup><col><col><col></colgroup>
-      <thead><tr><td></td><th scope="col"><img data-drift="-34" src="media/shut.webp" width="1300" height="501" alt="" loading="lazy">Lid shut</th><th scope="col"><img data-drift="-70" src="media/off.webp" width="1300" height="989" alt="" loading="lazy">Switched off</th></tr></thead>
+      <thead><tr><td></td><th scope="col"><img data-drift="-34" src="media/shut.webp" width="1300" height="501" alt="" loading="lazy">You shut the lid</th><th scope="col"><img data-drift="-70" src="media/off.webp" width="1300" height="989" alt="" loading="lazy">Your Mac switches off</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Tabs and pins</th><td>Stay open</td><td>Reopen in the same order, with the same names</td></tr>
-        <tr><th scope="row">Claude chats</th><td>Keep going</td><td>Resume with the whole conversation</td></tr>
-        <tr><th scope="row">Code the agent wrote</th><td>Keeps being written</td><td>Every finished edit is already in your files</td></tr>
-        <tr><th scope="row">Plain terminals</th><td>Commands run to the end</td><td>Show what was last on screen. A running command stops</td></tr>
-        <tr><th scope="row">What you do</th><td>Turn on “Awake on Lid Closed” once</td><td>Nothing. It saves as you work</td></tr>
+        <tr><th scope="row">Tabs</th><td>Stay open</td><td>Open again in the same order</td></tr>
+        <tr><th scope="row">Claude chats</th><td>Keep running</td><td>Open again with the full conversation</td></tr>
+        <tr><th scope="row">Your files</th><td>Your agent keeps editing them</td><td>Finished edits are saved</td></tr>
+        <tr><th scope="row">Running commands</th><td>Keep running</td><td>Stop. Run them again</td></tr>
+        <tr><th scope="row">Setting</th><td>Turn on “Awake on Lid Closed”</td><td>None needed</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -354,12 +356,12 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
 
 <section class="steps" id="features">
   <div class="wrap">
-    <h2>Keep every chat where you can find it</h2>
+    <h2>Pins, tasks and voice</h2>
     <div class="scroll">
       <div class="list">
-        <button data-step="pins" aria-current="true"><h3>Pin the tabs you use every day</h3><p><span>Drag a tab to the top, or press ⌘D. It becomes a tile with its own icon and is there each time you open Ocarina.</span></p></button>
-        <button data-step="tasks" aria-current="false"><h3>See what the agent is doing</h3><p><span>The panel on the right lists what you asked for in short, plain words: what is in progress, then what is finished and when.</span></p></button>
-        <button data-step="voice" aria-current="false"><h3>Speak instead of typing</h3><p><span>Press ⌘E and talk. Ocarina learns which English accent it hears you best in, fixes misheard words, and sends on Return.</span></p></button>
+        <button data-step="pins" aria-current="true"><h3>Pin the tabs you use every day</h3><p><span>Drag a tab to the top, or press ⌘D. The tab becomes a tile with an icon and stays there when you reopen Ocarina.</span></p></button>
+        <button data-step="tasks" aria-current="false"><h3>See what your agent has finished</h3><p><span>The Tasks panel on the right shows each thing you asked for and the time your agent finished it.</span></p></button>
+        <button data-step="voice" aria-current="false"><h3>Speak instead of typing</h3><p><span>Press ⌘E, talk, then press Return to send. Ocarina matches your English accent and corrects misheard words.</span></p></button>
       </div>
       <div class="track"><div class="hold tilt"><div class="lit" data-lean>
         <div class="light" aria-hidden="true"></div>
@@ -371,8 +373,8 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
 
 <section class="setup">
   <div class="wrap">
-    <h2>Set it up the way you work</h2>
-    <p class="sub">These are the switches in Ocarina’s Settings. Try them on the window below.</p>
+    <h2>Put your tabs on the left or the top</h2>
+    <p class="sub">You can change this in Settings, and hide the Tasks panel too. Try it below.</p>
     <div class="dials">
       <div>Tabs <span class="seg"><button data-tabs="left" aria-pressed="true">Left</button><button data-tabs="top" aria-pressed="false">Top</button></span></div>
       <button class="sw" role="switch" aria-checked="true" data-flip="tasks">Tasks</button>
@@ -386,18 +388,17 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
 
 <section class="help">
   <div class="wrap">
-    <h2>It speaks up when you need it</h2>
-    <p class="sub">Terminals expect you to know what a command will do and why it failed. Ocarina tells you.</p>
+    <h2>Help with pasting, errors and tab names</h2>
     <div class="cards">
-      <article class="card glass" data-rise="26"><h3>A look before you paste</h3><p>Paste several lines and you see them first. Nothing runs until you say so.</p>
+      <article class="card glass" data-rise="26"><h3>Check commands before you paste them</h3><p>When you paste several lines, Ocarina shows them to you first. Press “Paste it” to continue.</p>
         <div class="demo"><div class="sheetlet"><strong>About to paste</strong><pre>git pull
 npm install
 npm run dev</pre><div class="row" style="color:var(--soft)">This is 3 separate commands, not one.</div><div class="row"><span class="btn push">Cancel</span><span class="btn go">Paste it</span></div></div></div></article>
-      <article class="card glass" data-rise="58"><h3>Errors in plain words</h3><p>When a command fails, press “Explain this” and Claude tells you what broke and what to type next.</p>
+      <article class="card glass" data-rise="58"><h3>Get an error explained</h3><p>When a command fails, press “Explain this”. Claude tells you what went wrong and what to type next.</p>
         <div class="demo"><div class="sheetlet"><div class="row"><i class="red"></i><strong style="font-size:14px">That didn’t work.</strong><span class="btn go push">Explain this</span></div><pre style="margin-bottom:0">Port 3000 is already in use.
 
 <span style="font-family:var(--ui);font-size:14.5px;line-height:1.5">Your dev server is still running in another tab. Go to that tab, press Control C to stop it, then try again.</span></pre></div></div></article>
-      <article class="card full glass" data-rise="34"><div><h3>Tabs named for the job</h3><p>A chat is named after what you asked for, with the project underneath. Rename one yourself and it stays that way.</p></div>
+      <article class="card full glass" data-rise="34"><div><h3>Get tabs you can tell apart</h3><p>Ocarina names each Claude chat after what you asked for and shows the project underneath. You can rename any tab.</p></div>
         <div class="demo names">
           <div><q>Fix the checkout page. The total doesn’t change when someone picks a different quantity.</q><svg class="i"><use href="#next"/></svg><div class="tab"><svg class="i"><use href="#todo"/></svg><div>Fix the cart total<small>Shop</small></div></div></div>
           <div><q>The intro on my site sounds stiff. Make it sound like me.</q><svg class="i"><use href="#next"/></svg><div class="tab"><svg class="i"><use href="#todo"/></svg><div>Rewrite the intro<small>Portfolio</small></div></div></div>
@@ -408,7 +409,7 @@ npm run dev</pre><div class="row" style="color:var(--soft)">This is 3 separate c
 
 <section class="keys">
   <div class="wrap">
-    <div><h2>Shortcuts</h2><p class="sub">Only if you want them. Each one has a button or a menu item too.</p></div>
+    <div><h2>Shortcuts</h2><p class="sub">You can also use the buttons and menus.</p></div>
     <dl class="glass">
       <div><dt>Speak, then send</dt><dd>⌘E</dd></div><div><dt>Pin this tab</dt><dd>⌘D</dd></div>
       <div><dt>New tab</dt><dd>⌘T</dd></div><div><dt>Close tab</dt><dd>⌘W</dd></div>
@@ -421,14 +422,14 @@ npm run dev</pre><div class="row" style="color:var(--soft)">This is 3 separate c
 <section class="wrap faq" id="questions">
   <h2>Questions</h2>
   <div class="glass">
-    <details open><summary>Do I need to know how to code?<svg class="i"><use href="#plus"/></svg></summary><p>No. Ocarina is the window around your coding agent. You tell the agent what you want in your own words.</p></details>
-    <details><summary>Is it a real terminal?<svg class="i"><use href="#plus"/></svg></summary><p>Yes. It runs your own shell, so every normal terminal command works.</p></details>
-    <details><summary>Does the agent keep going with the lid shut?<svg class="i"><use href="#plus"/></svg></summary><p>Yes, once you turn on “Awake on Lid Closed” at the foot of the tabs panel. The Mac stays awake until you quit Ocarina or, on battery, until it reaches 10%. Plug it in for a long job.</p></details>
-    <details><summary>What happens if my Mac switches off?<svg class="i"><use href="#plus"/></svg></summary><p>Your tabs and Claude chats are already saved, and so are the files the agent finished changing. Nothing runs while the Mac is off. Open Ocarina again, and ask the agent to carry on.</p></details>
-    <details><summary>What leaves my Mac?<svg class="i"><use href="#plus"/></svg></summary><p>Ocarina has no server and collects nothing. Your own Claude Code names tabs and tasks and explains errors, on your account.</p></details>
-    <details><summary>Does it include Claude Code, Codex or Gemini?<svg class="i"><use href="#plus"/></svg></summary><p>No. You bring the agent and the account you already have. If one is missing, the start screen has an Install button for it.</p></details>
-    <details><summary>Where does my voice go?<svg class="i"><use href="#plus"/></svg></summary><p>The recording stays on your Mac, where macOS turns it into words. Apple’s on-device model then fixes misheard ones. If your Mac doesn’t have that model turned on, the words, never the sound, go to your own Claude Code to be fixed.</p></details>
-    <details><summary>How much does it cost?<svg class="i"><use href="#plus"/></svg></summary><p>Nothing. It is free and open source. The company behind your agent bills you for using the agent. If Ocarina helped, you can <a href="https://buymeacoffee.com/ocarina" style="color:var(--ink);text-decoration:underline">buy me a coffee</a>.</p></details>
+    <details open><summary>Do I need to know how to code?<svg class="i"><use href="#plus"/></svg></summary><p>No. You tell your agent what you want in your own words, and it writes the code.</p></details>
+    <details><summary>Is it a real terminal?<svg class="i"><use href="#plus"/></svg></summary><p>Yes. It runs the same shell as the Terminal app, so your usual commands work.</p></details>
+    <details><summary>Does my agent work with the lid shut?<svg class="i"><use href="#plus"/></svg></summary><p>Yes, after you turn on “Awake on Lid Closed” at the bottom of the tabs panel. Your Mac stays awake until you quit Ocarina. On battery, it sleeps at 10%, so plug it in for long jobs.</p></details>
+    <details><summary>What happens if my Mac switches off?<svg class="i"><use href="#plus"/></svg></summary><p>Your tabs, your Claude chats and your agent’s finished edits are saved. Your agent stops while the Mac is off. Open Ocarina again and ask it to continue.</p></details>
+    <details><summary>What leaves my Mac?<svg class="i"><use href="#plus"/></svg></summary><p>Ocarina has no server and collects nothing. It uses your own Claude Code to name tabs and tasks and to explain errors, so that text goes to Claude under your account.</p></details>
+    <details><summary>Does it include Claude Code, Codex or Gemini?<svg class="i"><use href="#plus"/></svg></summary><p>No. You need your own agent and account. If an agent is missing, the start screen shows an Install button.</p></details>
+    <details><summary>Where does my voice go?<svg class="i"><use href="#plus"/></svg></summary><p>Your Mac turns your speech into text, and the recording stays on it. Apple’s on-device model corrects misheard words. If that model is off, Ocarina sends the text to your Claude Code to correct.</p></details>
+    <details><summary>How much does it cost?<svg class="i"><use href="#plus"/></svg></summary><p>Nothing. Ocarina is free and open source. You pay the company behind your agent for using the agent. If you like Ocarina, you can <a href="https://buymeacoffee.com/ocarina" style="color:var(--ink);text-decoration:underline">buy me a coffee</a>.</p></details>
   </div>
 </section>
 </main>
@@ -438,7 +439,7 @@ npm run dev</pre><div class="row" style="color:var(--soft)">This is 3 separate c
 <div class="end-cap">
   <div class="wrap">
     <img data-drift="60" src="media/shut.webp" width="1300" height="501" alt="" loading="lazy">
-    <h2>Give it the job and go to bed.</h2>
+    <h2>Get Ocarina for your Mac</h2>
     <p>Free and open source, macOS 14 and later</p>
     <a class="get big" href="https://github.com/VaibhavVishal07/Ocarina-Terminal/releases/latest/download/Ocarina-macOS-universal.zip">Download for Mac</a>
   </div>
