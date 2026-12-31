@@ -4271,17 +4271,17 @@ void main() {
     float edge(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
     void main(){
       vec2 p = vec2(v.x * 1152., (1. - v.y) * 720.);
-      vec3 full = mix(texture2D(now, v), texture2D(done, v), after).rgb, none = texture2D(bare, v).rgb;
+      vec3 full = mix(texture2D(now, v), texture2D(done, v), after).rgb, none = texture2D(bare, v).rgb, empty = texture2D(blank, v).rgb;
       // The agent types: whole lines above the cursor, part of the line it is on.
       if (typed < 17.) {
         float line = floor((p.y - 108.2) / 24.3), head = floor(typed), x = 340. + fract(typed) * 462.;
         if (p.x > 330. && p.x < 806. && p.y > 104. && p.y < 540.) {
           float shown = line < head ? 1. : line > head ? 0. : step(p.x, x);
-          full = mix(texture2D(blank, v).rgb, full, shown);
+          full = mix(empty, full, shown);
           if (line == head && p.x > x && p.x < x + 8. && fract((p.y - 108.2) / 24.3) > .12 && fract((p.y - 108.2) / 24.3) < .86) full = vec3(.62);
         }
       }
-      if (p.x > 330. && p.x < 806. && p.y > 104. && p.y < 540.) full = mix(full, texture2D(blank, v).rgb, clear);
+      if (p.x > 330. && p.x < 806. && p.y > 104. && p.y < 540.) full = mix(full, empty, clear);
       // Speaking: the bar grows out of the microphone, and the words arrive one after another.
       if (bar > 0. && p.x > 316. && p.x < 820. && p.y > 620. && p.y < 693.) {
         vec2 q = vec2((p.x - 316.) / 504., 1. - (p.y - 620.) / 73.); float said = heard;
