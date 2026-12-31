@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ocarina</title>
 <link rel="canonical" href="https://get-ocarina.vercel.app/">
-<meta name="description" content="A macOS terminal that does not assume you already know. Pin tabs, keep notes beside each chat, speak instead of typing, and reopen where you left off.">
+<meta name="description" content="A macOS terminal that does not assume you already know. Pin tabs, see what each agent is doing, speak instead of typing, and reopen where you left off.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1c5270">
 <meta property="og:title" content="Ocarina">
@@ -89,14 +89,14 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 .win .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 6); position: relative; color: rgba(255,255,255,.7); }
 .win .bar b { width: calc(var(--u) * 12); height: calc(var(--u) * 12); border-radius: 50%; background: #ff5f57; }
 .win .bar b:nth-child(2) { background: #febc2e; } .win .bar b:nth-child(3) { background: #28c840; }
-.win .bar .i { font-size: 1.25em; margin-left: calc(var(--u) * 12); } .win .bar .mic { margin-left: auto; } .win .bar .i:last-child { margin-left: calc(var(--u) * 6); }
+.win .bar .i { font-size: 1.25em; margin-left: calc(var(--u) * 12); } .win .bar .i:last-child { margin-left: auto; }
 .win .bar span { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; color: rgba(255,255,255,.86); }
 .side { display: flex; flex-direction: column; min-height: 0; }
 .side > .mark { width: calc(var(--u) * 78); margin: calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 14); }
 .pins { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 10); border-bottom: 1px solid rgba(255,255,255,.14); margin-bottom: calc(var(--u) * 8); }
-.pin { height: calc(var(--u) * 52); border-radius: calc(var(--u) * 11); background: rgba(255,255,255,.075); display: grid; place-content: center; justify-items: center; gap: calc(var(--u) * 4); font-size: .85em; color: rgba(255,255,255,.88); }
+.pin { height: calc(var(--u) * 60); border-radius: calc(var(--u) * 11); background: rgba(255,255,255,.075); display: grid; place-content: center; justify-items: center; gap: calc(var(--u) * 4); font-size: .85em; color: rgba(255,255,255,.88); }
 .pin .i { font-size: 1.5em; }
-.tab { display: flex; align-items: center; gap: calc(var(--u) * 9); padding: calc(var(--u) * 6) calc(var(--u) * 9); min-height: calc(var(--u) * 31); border-radius: calc(var(--u) * 9); }
+.tab { display: flex; align-items: center; gap: calc(var(--u) * 9); padding: calc(var(--u) * 7) calc(var(--u) * 12); min-height: calc(var(--u) * 36); border-radius: calc(var(--u) * 10); margin-bottom: calc(var(--u) * 2); }
 .tab .i { font-size: 1.15em; opacity: .8; } .tab small { display: block; font-size: .85em; color: rgba(255,255,255,.62); }
 .tab.on { background: rgba(255,255,255,.14); } .tab u { margin-left: auto; text-decoration: none; color: rgba(255,255,255,.6); font-size: .9em; }
 .tab em { margin-left: auto; width: calc(var(--u) * 7); height: calc(var(--u) * 7); border-radius: 50%; background: var(--accent); }
@@ -108,34 +108,34 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 .term { flex: 1; background: rgba(8,11,14,.66); padding: calc(var(--u) * 18) calc(var(--u) * 20); font: 400 calc(var(--u) * 12.5)/1.62 var(--mono); overflow: hidden; white-space: pre-wrap; }
 .term s { text-decoration: none; color: rgba(255,255,255,.58); } .term q { quotes: none; color: #8fd0a6; } .term b { font-weight: 500; }
 .caret { display: inline-block; width: .6em; height: 1.2em; vertical-align: -.25em; background: rgba(255,255,255,.8); }
-.voice { display: none; position: absolute; left: 50%; translate: -50%; bottom: calc(var(--u) * 10); width: min(calc(var(--u) * 460), 94%); height: calc(var(--u) * 36); border-radius: calc(var(--u) * 18); background: rgba(20,27,32,.92); align-items: center; gap: calc(var(--u) * 10); padding: 0 calc(var(--u) * 13); }
+.voice { display: none; position: absolute; right: calc(var(--u) * 12); bottom: calc(var(--u) * 12); width: min(calc(var(--u) * 460), 94%); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 20); background: rgba(20,27,32,.92); align-items: center; gap: calc(var(--u) * 10); padding: 0 calc(var(--u) * 13); }
 .voice > .i { opacity: .75; } .voice > .i:first-of-type { margin-left: auto; }
+.talk { position: absolute; right: calc(var(--u) * 12); bottom: calc(var(--u) * 12); width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: 50%; display: grid; place-content: center; font-size: 1.2em; background: rgba(48,58,65,.85); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
 .voice .hear { display: flex; align-items: center; gap: calc(var(--u) * 2.5); height: calc(var(--u) * 18); }
 .hear span { width: calc(var(--u) * 2.5); height: 40%; border-radius: 9px; background: #fff; animation: hear .5s ease-in-out infinite alternate; }
 .hear span:nth-child(2n) { animation-duration: .38s; } .hear span:nth-child(3) { animation-duration: .62s; }
 @keyframes hear { to { height: 100%; } }
-.notes { background: rgba(10,14,17,.38); padding: calc(var(--u) * 12); display: flex; flex-direction: column; }
-.notes header { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: calc(var(--u) * 10); } .notes header small { font-weight: 400; font-size: .87em; color: rgba(255,255,255,.62); }
-.field { height: calc(var(--u) * 42); border-radius: calc(var(--u) * 7); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); padding: calc(var(--u) * 7) calc(var(--u) * 9); color: rgba(255,255,255,.5); margin-bottom: calc(var(--u) * 12); }
-.note { padding: calc(var(--u) * 6) 0; display: flex; gap: calc(var(--u) * 8); } .note small { display: block; font-size: .85em; color: rgba(255,255,255,.6); }
-.tick { width: calc(var(--u) * 14); height: calc(var(--u) * 14); margin-top: .12em; border-radius: 50%; box-shadow: inset 0 0 0 1.2px rgba(255,255,255,.65); flex: none; display: grid; place-content: center; font-size: .75em; }
-.tick .i { display: none; stroke-width: 2.4; } .done .tick { background: var(--accent); box-shadow: none; } .done .tick .i { display: block; }
-.notes footer { margin: auto calc(var(--u) * -12) 0; padding: calc(var(--u) * 11) calc(var(--u) * 12) 0; border-top: 1px solid rgba(255,255,255,.13); font-size: .87em; color: rgba(255,255,255,.66); display: flex; justify-content: space-between; } .notes footer b { color: #fff; font-weight: 500; }
+.tasks { background: rgba(10,14,17,.38); padding: calc(var(--u) * 13); display: flex; flex-direction: column; }
+.tasks header { font-weight: 600; } .tasks h5 { font-size: .87em; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.62); margin: calc(var(--u) * 16) 0 calc(var(--u) * 6); }
+.task { padding: calc(var(--u) * 6) 0; display: flex; gap: calc(var(--u) * 9); color: rgba(255,255,255,.76); } .task small { display: block; font-size: .85em; color: rgba(255,255,255,.6); }
+.task.now { color: #fff; font-weight: 500; } .task.now small { font-weight: 400; }
+.tick { width: calc(var(--u) * 14); height: calc(var(--u) * 14); margin-top: .12em; border-radius: 50%; background: rgba(255,255,255,.55); color: #12202a; flex: none; display: grid; place-content: center; font-size: .75em; } .tick .i { stroke-width: 2.6; }
+.now .tick { background: none; border: calc(var(--u) * 1.6) dotted var(--accent); }
 /* Its settings */
-.win[data-notes=off] { grid-template-columns: calc(var(--u) * 232) 1fr; } .win[data-notes=off] .notes { display: none; }
-.win[data-voice=on] .voice { display: flex; } .win[data-voice=on] .bar .mic { color: #fff; }
+.win[data-tasks=off] { grid-template-columns: calc(var(--u) * 232) 1fr; } .win[data-tasks=off] .tasks { display: none; }
+.win[data-voice=on] .voice { display: flex; } .win[data-voice=on] .talk { display: none; }
 .strip { display: none; grid-column: 1 / -1; align-items: center; gap: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 8); }
-.strip .tab { background: rgba(255,255,255,.05); } .strip .tab.on { background: rgba(255,255,255,.16); } .strip .sq { width: calc(var(--u) * 34); justify-content: center; padding-inline: 0; } .strip .end { margin-left: auto; }
+.strip .tab { margin: 0; min-height: calc(var(--u) * 32); background: rgba(255,255,255,.05); } .strip .tab.on { background: rgba(255,255,255,.16); } .strip .sq { width: calc(var(--u) * 34); justify-content: center; padding-inline: 0; } .strip .end { margin-left: auto; }
 .win[data-tabs=top] { grid-template: calc(var(--u) * 36) auto 1fr / 1fr calc(var(--u) * 246); } .win[data-tabs=top] .side { display: none; } .win[data-tabs=top] .strip { display: flex; }
-.win[data-tabs=top][data-notes=off] { grid-template-columns: 1fr; }
+.win[data-tabs=top][data-tasks=off] { grid-template-columns: 1fr; }
 /* What a step is pointing at */
-.win .pins, .win .notes, .win .voice, .win .main > .term { transition: opacity .3s; }
-.win[data-look=pins] :is(.notes, .main, .side > .tab, .side .end), .win[data-look=notes] :is(.side, .main), .win[data-look=voice] :is(.side, .notes, .term) { opacity: .5; }
-.win[data-look] :is(.side, .side > *, .main, .notes) { transition: opacity .3s; }
+.win .pins, .win .tasks, .win .voice, .win .main > .term { transition: opacity .3s; }
+.win[data-look=pins] :is(.tasks, .main, .side > .tab, .side .end), .win[data-look=tasks] :is(.side, .main), .win[data-look=voice] :is(.side, .tasks, .term) { opacity: .5; }
+.win[data-look] :is(.side, .side > *, .main, .tasks) { transition: opacity .3s; }
 
 #stepwin .win { transition: transform .7s cubic-bezier(.3,.7,.1,1); }
 #stepwin .win[data-look=pins] { transform-origin: 0 0; transform: scale(1.75); }
-#stepwin .win[data-look=notes] { transform-origin: 100% 0; transform: scale(1.75); }
+#stepwin .win[data-look=tasks] { transform-origin: 100% 0; transform: scale(1.75); }
 #stepwin .win[data-look=voice] { transform-origin: 38% 100%; transform: scale(1.6); }
 
 /* Three things, one window */
@@ -179,7 +179,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
   .fold { padding: 108px 0 64px; } .acts { flex-direction: column; gap: 14px; } .fold .stage { margin-top: -13px; } .word { margin-top: 32px; }
   .setup .lit { padding: 14px; } .setup .win { --u: calc(100cqw / 1080); width: 100cqw; }
   #stepwin .win[data-look=pins] { transform: scale(1.3); }
-  #stepwin .win[data-look=notes] { transform-origin: 0 0; transform: translateX(calc(100cqw - 910px)) scale(1.3); }
+  #stepwin .win[data-look=tasks] { transform-origin: 0 0; transform: translateX(calc(100cqw - 910px)) scale(1.3); }
   #stepwin .win[data-look=voice] { transform-origin: 0 100%; transform: translateX(-195px) scale(1.3); }
   .dials { display: grid; justify-content: stretch; } .dials > * { justify-content: space-between; }
 }
@@ -197,10 +197,10 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
   <symbol id="book" viewBox="0 0 18 18"><path d="M9 4.5C7 3 4.5 2.700 1.5 3v11c3-.3 5.5 0 7.5 1.5 2-1.5 4.5-1.800 7.5-1.5V3c-3-.3-5.5 0-7.5 1.5Zm0 0v11"/></symbol>
   <symbol id="todo" viewBox="0 0 18 18"><circle cx="3.5" cy="5" r="2"/><circle cx="3.5" cy="13" r="2"/><path d="M9 5h7.5M9 13h7.5"/></symbol>
   <symbol id="plus" viewBox="0 0 18 18"><path d="M9 3v12M3 9h12"/></symbol>
-  <symbol id="stack" viewBox="0 0 18 18"><rect x="3" y="7" width="12" height="9.5" rx="2"/><path d="M4.5 4.200h9M6.200 1.5h5.600"/></symbol>
   <symbol id="gear" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.5"/><circle cx="9" cy="9" r="2"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.700 3.700l1.400 1.400M12.900 12.900l1.400 1.400M3.700 14.300l1.400-1.400M12.900 5.100l1.400-1.400"/></symbol>
   <symbol id="mic" viewBox="0 0 18 18"><rect x="6.5" y="1.5" width="5" height="9" rx="2.5" fill="currentColor"/><path d="M3.5 8.5a5.5 5.5 0 0 0 11 0M9 14v2.5"/></symbol>
   <symbol id="up" viewBox="0 0 18 18"><path d="M9 15V3M4 8l5-5 5 5" stroke-width="2"/></symbol>
+  <symbol id="dial" viewBox="0 0 18 18"><path d="M4 14.5a7.2 7.2 0 1 1 10 0M9 10l3-4"/></symbol>
   <symbol id="cup" viewBox="0 0 18 18"><path d="M3 5h10v4.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4ZM13 6h1a2 2 0 0 1 0 4.5h-1M3 16h10"/></symbol>
   <symbol id="laptop" viewBox="0 0 18 18"><rect x="3.5" y="3.5" width="11" height="8" rx="1.5"/><path d="M1.5 14.5h15"/></symbol>
   <symbol id="close" viewBox="0 0 18 18"><path d="m4.5 4.5 9 9m0-9-9 9"/></symbol>
@@ -235,8 +235,8 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
     <div class="scroll">
       <div class="list">
         <button data-step="pins" aria-current="true"><h3>Pin the tabs you use every day</h3><p><span>Drag a tab to the top, or press ⌘D. It becomes a tile with its own icon and is there each time you open Ocarina.</span></p></button>
-        <button data-step="notes" aria-current="false"><h3>Write notes beside the chat</h3><p><span>Add a decision or a checkpoint in the panel on the right. The notes belong to that chat and return when you resume it.</span></p></button>
-        <button data-step="voice" aria-current="false"><h3>Speak instead of typing</h3><p><span>Press ⇧⌘Space or the mic and talk. Ocarina learns which English accent it hears you best in, fixes misheard words, and sends on Return.</span></p></button>
+        <button data-step="tasks" aria-current="false"><h3>See what the agent is doing</h3><p><span>The panel on the right lists what you asked for in short, plain words: what is in progress, then what is finished and when.</span></p></button>
+        <button data-step="voice" aria-current="false"><h3>Speak instead of typing</h3><p><span>Press ⌘E and talk. Ocarina learns which English accent it hears you best in, fixes misheard words, and sends on Return.</span></p></button>
       </div>
       <div class="track"><div class="hold"><div class="lit">
         <div class="light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -252,7 +252,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
     <p class="sub">These are the switches in Ocarina’s Settings. Try them on the window below.</p>
     <div class="dials">
       <div>Tabs <span class="seg"><button data-tabs="left" aria-pressed="true">Left</button><button data-tabs="top" aria-pressed="false">Top</button></span></div>
-      <button class="sw" role="switch" aria-checked="true" data-flip="notes">Notes</button>
+      <button class="sw" role="switch" aria-checked="true" data-flip="tasks">Tasks</button>
     </div>
     <div class="lit">
       <div class="light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -266,9 +266,9 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
     <h2>Also in Ocarina</h2>
     <dl>
       <div><dt>Your tabs come back</dt><dd>Quit, crash or run out of battery, and the same tabs reopen. Claude chats resume, and plain terminals show what was last on screen.</dd></div>
-      <div><dt>Shut the lid</dt><dd>Turn on “Awake, Lid Shut” in the side panel and the agent keeps working. On battery, the Mac sleeps as usual at 10%.</dd></div>
+      <div><dt>Shut the lid</dt><dd>Turn on “Awake, Lid Shut Too” in the side panel and the agent keeps working. On battery, the Mac sleeps as usual at 10%.</dd></div>
       <div><dt>Tabs named for the job</dt><dd>A chat about the cart is called “Fix the cart total”, with the project underneath. Rename one yourself and it stays that way.</dd></div>
-      <div><dt>216 skills to add</dt><dd>A skill is a folder of instructions your agent reads. Describe the job in the Skills search and press Add.</dd></div>
+      <div><dt>What you have used</dt><dd>The side panel shows the tokens this agent has used and the time its allowance refreshes.</dd></div>
       <div><dt>A look before you paste</dt><dd>Paste several lines and Ocarina shows them to you first, so nothing runs by surprise.</dd></div>
       <div><dt>Errors in plain words</dt><dd>When a command fails, press Explain This and Claude tells you what broke and what to type next.</dd></div>
     </dl>
@@ -291,7 +291,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
   <div class="light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <h2>Open it and start typing.</h2>
-    <p>Or press ⇧⌘Space and start talking.</p>
+    <p>Or press ⌘E and start talking.</p>
     <a class="get big" href="https://github.com/VaibhavVishal07/Ocarina-Terminal/releases/latest/download/Ocarina-macOS-universal.zip">Download for Mac</a>
   </div>
 </div>
@@ -302,12 +302,12 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
   <a href="https://buymeacoffee.com/ocarina">Buy me a coffee</a>
 </div></footer>
 
-<template id="win"><div class="win" role="img" aria-label="The Ocarina window: pinned tabs and open chats on the left, a Claude Code chat in the middle, notes on the right">
-  <div class="bar"><b></b><b></b><b></b><svg class="i"><use href="#panel"/></svg><span>Fix the cart total</span><svg class="i mic"><use href="#mic"/></svg><svg class="i"><use href="#panelr"/></svg></div>
+<template id="win"><div class="win" role="img" aria-label="The Ocarina window: pinned tabs and open chats on the left, a Claude Code chat in the middle, tasks on the right">
+  <div class="bar"><b></b><b></b><b></b><svg class="i"><use href="#panel"/></svg><span>Fix the cart total</span><svg class="i"><use href="#panelr"/></svg></div>
   <div class="strip">
     <div class="tab sq"><svg class="i"><use href="#cart"/></svg></div><div class="tab sq"><svg class="i"><use href="#globe"/></svg></div><div class="tab sq"><svg class="i"><use href="#book"/></svg></div>
     <div class="tab on"><svg class="i"><use href="#todo"/></svg>Fix the cart total</div><div class="tab"><svg class="i"><use href="#todo"/></svg>Rewrite the intro</div><div class="tab"><svg class="i"><use href="#shell"/></svg>Dev server</div><div class="tab"><svg class="i"><use href="#plus"/></svg></div>
-    <div class="tab end on"><svg class="i"><use href="#cup"/></svg></div><div class="tab"><svg class="i"><use href="#laptop"/></svg></div><div class="tab"><svg class="i"><use href="#stack"/></svg></div><div class="tab"><svg class="i"><use href="#gear"/></svg></div>
+    <div class="tab end on"><svg class="i"><use href="#cup"/></svg></div><div class="tab"><svg class="i"><use href="#laptop"/></svg></div><div class="tab"><svg class="i"><use href="#gear"/></svg></div>
   </div>
   <div class="side">
     <svg class="mark" viewBox="0 0 390 70"><use href="#name"/></svg>
@@ -316,7 +316,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
     <div class="tab on"><svg class="i"><use href="#todo"/></svg><div>Fix the cart total<small>Shop</small></div><em></em></div>
     <div class="tab"><svg class="i"><use href="#todo"/></svg><div>Rewrite the intro<small>Portfolio</small></div></div>
     <div class="tab"><svg class="i"><use href="#shell"/></svg>Dev server</div>
-    <div class="end"><div class="tab quiet"><svg class="i"><use href="#cup"/></svg>Always Awake<i class="mini on"></i></div><div class="tab quiet"><svg class="i"><use href="#laptop"/></svg>Awake, Lid Shut<i class="mini"></i></div><div class="tab quiet"><svg class="i"><use href="#stack"/></svg>Skills<u>12</u></div><div class="tab quiet"><svg class="i"><use href="#gear"/></svg>Settings<u>⌘,</u></div></div>
+    <div class="end"><div class="tab quiet"><svg class="i"><use href="#dial"/></svg>1.4M tokens<u>↻ 6:15 PM</u></div><div class="tab quiet"><svg class="i"><use href="#cup"/></svg>Awake, Lid Open<i class="mini on"></i></div><div class="tab quiet"><svg class="i"><use href="#laptop"/></svg>Awake, Lid Shut Too<i class="mini"></i></div><div class="tab quiet"><svg class="i"><use href="#gear"/></svg>Settings<u>⌘,</u></div></div>
   </div>
   <div class="main">
     <div class="pane term"><b>&gt; Fix the checkout page. The total doesn’t change when someone picks a different quantity.</b>
@@ -331,15 +331,17 @@ Found it. The quantity box never tells the total that it changed, so the total k
 The total now updates as soon as the quantity changes. I also stopped the box from accepting zero.
 
 <b>&gt; </b><span class="caret"></span></div>
+    <div class="talk"><svg class="i"><use href="#mic"/></svg></div>
     <div class="pane voice"><div class="hear"><span></span><span></span><span></span><span></span><span></span></div><p>Listening…</p><svg class="i"><use href="#close"/></svg><svg class="i"><use href="#up"/></svg></div>
   </div>
-  <div class="pane notes">
-    <header>Notes<small>1 of 2 reached</small></header>
-    <div class="field">Write a note</div>
-    <div class="note"><i class="tick"></i><div>Checkout works end to end<small>4:43 PM</small></div></div>
-    <div class="note"><div>Prices come from plans.json, not the spreadsheet.<small>3:43 PM</small></div></div>
-    <div class="note done"><i class="tick"><svg class="i"><use href="#check"/></svg></i><div>Header signed off<small>2:43 PM</small></div></div>
-    <footer><span><b>1.4M</b> tokens</span><span>Refreshes at 6:15 PM</span></footer>
+  <div class="pane tasks">
+    <header>Tasks</header>
+    <h5>In progress</h5>
+    <div class="task now"><i class="tick"></i><div>Fix the total on the checkout page<small>4:43 PM</small></div></div>
+    <h5>Finished</h5>
+    <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i><div>Keep the cart after a refresh<small>4:10 PM</small></div></div>
+    <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i><div>Add a dark mode switch<small>3:26 PM</small></div></div>
+    <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i><div>Write the sign-up tests<small>2:58 PM</small></div></div>
   </div>
 </div></template>
 

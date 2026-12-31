@@ -18,10 +18,10 @@ from the Swift. Its glass is a real `backdrop-filter` over the blue behind it.
 | Where | What it does |
 |---|---|
 | Top of the page | Shows the whole app |
-| Features | Zooms to the pins, the notes or the voice bar as you scroll |
+| Features | Zooms to the pins, the tasks or the voice bar as you scroll |
 | Settings | Moves the tabs and hides panels with the app's own switches |
 
-When the app changes, check the window against it: tab rows, notes, the voice
+When the app changes, check the window against it: tab rows, tasks, the voice
 bar, shortcuts and the names of the settings.
 
 ## Download
