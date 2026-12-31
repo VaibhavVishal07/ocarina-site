@@ -1,5 +1,5 @@
-// Photographs the page's own drawing of the app for the laptop's screen, and
-// writes down where each panel sits so the 3D scene can lift it off.
+// Photographs the page's own drawing of the app, in four states, for the
+// laptop's screen.
 //   node tools/screens.mjs   (with the site served on :5396; writes PNGs to $OUT)
 import {spawn} from 'child_process'; import fs from 'fs';
 const OUT = process.env.OUT, z = ms => new Promise(r => setTimeout(r, ms));
@@ -10,7 +10,7 @@ ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) q[m.id](m.result);
 const c = (method, params = {}) => new Promise(r => { q[++n] = r; ws.send(JSON.stringify({id: n, method, params})); });
 const ev = async x => { const r = await c('Runtime.evaluate', {expression: x, returnByValue: true, awaitPromise: true}); if (r.exceptionDetails) throw Error(JSON.stringify(r.exceptionDetails)); return r.result.value; };
 await c('Network.enable'); await c('Network.setBlockedURLs', {urls: ['*gc.zgo.at*']});
-await c('Page.enable'); await c('Emulation.setDeviceMetricsOverride', {width: 1152, height: 720, deviceScaleFactor: 2.5, mobile: false});
+await c('Page.enable'); await c('Emulation.setDeviceMetricsOverride', {width: 1152, height: 720, deviceScaleFactor: 3, mobile: false});
 await c('Page.navigate', {url: 'http://127.0.0.1:5396/index.html'}); await z(2000);
 await ev(`(async () => {
   const win = document.getElementById('win').content.cloneNode(true).firstElementChild, defs = document.querySelector('body > svg');
@@ -23,11 +23,11 @@ await ev(`(async () => {
 })()`);
 const shot = async name => { await z(250); const r = await c('Page.captureScreenshot'); fs.writeFileSync(`${OUT}/${name}.png`, Buffer.from(r.data, 'base64')); };
 await shot('now');
-const rects = await ev(`[...document.querySelectorAll('.win .pin, .win .side > .tab, .win .side .end, .win .main > .term, .win .tasks')].map(n => { const b = n.getBoundingClientRect(); return {k: n.classList.contains('pin') ? 'pin' : n.classList.contains('end') ? 'end' : n.classList.contains('term') ? 'term' : n.classList.contains('tasks') ? 'tasks' : 'tab', on: n.classList.contains('on'), x: b.x, y: b.y, w: b.width, h: b.height, r: parseFloat(getComputedStyle(n).borderTopLeftRadius) || 0}; })`);
+await ev(`document.querySelector('.term').style.visibility = 'visible'; document.head.insertAdjacentHTML('beforeend', '<style id=mute>.term, .term * { color: transparent !important } .caret { background: none !important }</style>')`);
+await shot('blank'); await ev(`document.getElementById('mute').remove()`);
 await ev(`(() => { const t = document.querySelector('.tasks'); const tick = '<i class=tick><svg class=i><use href="#check"/></svg></i>';
   t.innerHTML = '<header>Tasks</header><h5>Finished</h5>' + [['Fix the total on the checkout page','1:26 AM'],['Update the shipping cost too','12:58 AM'],['Test every page on a phone','12:31 AM'],['Keep the cart after a refresh','4:10 PM'],['Add a dark mode switch','3:26 PM'],['Write the sign-up tests','2:58 PM']].map(x => '<div class=task>' + tick + '<div>' + x[0] + '<small>' + x[1] + '</small></div></div>').join(''); })()`);
 await shot('done');
 await ev(`document.querySelectorAll('.win .pin, .win .side > .tab, .win .side .end, .win .main, .win .tasks').forEach(n => n.style.visibility = 'hidden')`);
 await shot('bare');
-fs.writeFileSync('src/panels.json', JSON.stringify(rects));
-console.log(rects.length); p.kill(); process.exit();
+p.kill(); process.exit();

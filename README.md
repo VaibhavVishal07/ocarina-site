@@ -16,15 +16,16 @@ python3 -m http.server 5396
 
 ## The laptop
 
-`src/film.js` is one Three.js scene that the scroll position plays: the panels
-lift off, the lid shuts, the Mac switches off, everything comes back. The words
+`src/film.js` is one Three.js scene. It opens the lid when the page loads, then the
+scroll position plays the rest: the camera flies to the screen, the lid shuts, the
+Mac switches off, everything comes back. The words
 are ordinary HTML beside it. Without WebGL, or with Reduce Motion on, the same
 words sit under a flat window instead.
 
 | After changing | Run, with the site served on :5396 |
 |---|---|
 | `src/film.js` | `DEPS=<a node_modules with three and esbuild> tools/build.sh` |
-| The app window | `OUT=<folder> node tools/screens.mjs`, then save `now`, `done` and `bare` to `media/` as WebP at 2880 wide, and at 1536 as `-s` |
+| The app window | `OUT=<folder> node tools/screens.mjs`, then save `now`, `done`, `bare` and `blank` to `media/` as WebP, and again at 2048 wide as `-s` |
 | The laptop's look | `OUT=<folder> node tools/stills.mjs`, then trim `shut` and `off` into `media/` |
 
 ## The window is drawn

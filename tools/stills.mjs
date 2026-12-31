@@ -11,9 +11,9 @@ const ev = x => c('Runtime.evaluate', {expression: x});
 await c('Network.enable'); await c('Network.setBlockedURLs', {urls: ['*gc.zgo.at*']}); await c('Network.setCacheDisabled', {cacheDisabled: true}); await c('Page.enable');
 await c('Emulation.setDeviceMetricsOverride', {width: 1100, height: 900, deviceScaleFactor: 2, mobile: false});
 await c('Emulation.setDefaultBackgroundColorOverride', {color: {r: 0, g: 0, b: 0, a: 0}});
-await c('Page.navigate', {url: 'http://127.0.0.1:5396/index.html'}); await z(3000);
-await ev(`document.head.insertAdjacentHTML('beforeend', '<style>html,body,.film .hold{background:none!important}.nav,.ambient,.sky,.night,.beats,.lead{display:none!important}html{scroll-behavior:auto!important}</style>')`);
-for (const [name, at, view] of [['shut', 3.7, {turn: .5, tilt: .34, far: 9, up: 0, x: 0, y: 0, lid: 0}], ['off', 5.5, {turn: .42, tilt: .22, far: 9.4, up: .8, x: 0, y: 0, lid: 1.88}]]) {
+await c('Page.navigate', {url: 'http://127.0.0.1:5396/index.html'}); await z(6500); // the opening has to finish first
+await ev(`document.head.insertAdjacentHTML('beforeend', '<style>html,body,.film .hold{background:none!important}.nav,.ambient,.huge,.flare,.sky,.night,.beats,.lead{display:none!important}html{scroll-behavior:auto!important}</style>')`);
+for (const [name, at, view] of [['shut', 4.2, {turn: .5, tilt: .34, far: 9, up: 0, x: 0, y: 0, lid: 0}], ['off', 6.1, {turn: .42, tilt: .22, far: 9.4, up: .8, x: 0, y: 0, lid: 1.88}]]) {
   await ev(`document.querySelector('.film').dataset.still = '${JSON.stringify(view)}'; scrollTo(0, ${at} * innerHeight)`); await z(1600);
   const r = await c('Page.captureScreenshot'); fs.writeFileSync(`${OUT}/${name}.png`, Buffer.from(r.data, 'base64'));
 }
