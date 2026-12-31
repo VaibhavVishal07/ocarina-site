@@ -1,7 +1,7 @@
 # ocarina-site
 
 The landing page for [Ocarina](https://github.com/VaibhavVishal07/Ocarina-Terminal),
-a Mac terminal that keeps your agent working with the lid shut. It is served at
+a friendly Mac terminal for coding agents. It is served at
 https://get-ocarina.vercel.app/.
 
 A static page: `index.html`, plus `film.js` for the 3D laptop. Pushing to `main`
