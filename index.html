@@ -89,7 +89,7 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 .win .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 6); position: relative; color: rgba(255,255,255,.7); }
 .win .bar b { width: calc(var(--u) * 12); height: calc(var(--u) * 12); border-radius: 50%; background: #ff5f57; }
 .win .bar b:nth-child(2) { background: #febc2e; } .win .bar b:nth-child(3) { background: #28c840; }
-.win .bar .i { font-size: 1.25em; margin-left: calc(var(--u) * 12); } .win .bar .i:last-child { margin-left: auto; }
+.win .bar .i { font-size: 1.25em; margin-left: calc(var(--u) * 12); } .win .bar .mic { margin-left: auto; } .win .bar .i:last-child { margin-left: calc(var(--u) * 6); }
 .win .bar span { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; color: rgba(255,255,255,.86); }
 .side { display: flex; flex-direction: column; min-height: 0; }
 .side > .mark { width: calc(var(--u) * 78); margin: calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 14); }
@@ -100,17 +100,17 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 .tab .i { font-size: 1.15em; opacity: .8; } .tab small { display: block; font-size: .85em; color: rgba(255,255,255,.62); }
 .tab.on { background: rgba(255,255,255,.14); } .tab u { margin-left: auto; text-decoration: none; color: rgba(255,255,255,.6); font-size: .9em; }
 .tab em { margin-left: auto; width: calc(var(--u) * 7); height: calc(var(--u) * 7); border-radius: 50%; background: var(--accent); }
+.mini { margin-left: auto; width: calc(var(--u) * 24); height: calc(var(--u) * 14); border-radius: 99px; padding: calc(var(--u) * 1.5); background: rgba(255,255,255,.2); display: flex; } .mini::after { content: ""; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; } .mini.on { background: var(--accent); justify-content: flex-end; }
 .tab.quiet { color: rgba(255,255,255,.78); }
 .side .end { margin-top: auto; }
 .pane { border-radius: calc(var(--u) * 12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.1); min-width: 0; }
-.main { display: flex; flex-direction: column; gap: calc(var(--u) * 8); min-width: 0; }
+.main { position: relative; display: flex; flex-direction: column; min-width: 0; }
 .term { flex: 1; background: rgba(8,11,14,.66); padding: calc(var(--u) * 18) calc(var(--u) * 20); font: 400 calc(var(--u) * 12.5)/1.62 var(--mono); overflow: hidden; white-space: pre-wrap; }
 .term s { text-decoration: none; color: rgba(255,255,255,.58); } .term q { quotes: none; color: #8fd0a6; } .term b { font-weight: 500; }
 .caret { display: inline-block; width: .6em; height: 1.2em; vertical-align: -.25em; background: rgba(255,255,255,.8); }
-.voice { height: calc(var(--u) * 44); background: rgba(10,14,17,.44); display: flex; align-items: center; gap: calc(var(--u) * 12); padding: 0 calc(var(--u) * 14) 0 calc(var(--u) * 7); }
-.voice > i { width: calc(var(--u) * 30); height: calc(var(--u) * 30); border-radius: 50%; display: grid; place-content: center; background: rgba(255,255,255,.12); font-size: 1.1em; }
-.voice u { margin-left: auto; text-decoration: none; font-size: .85em; color: rgba(255,255,255,.6); white-space: nowrap; }
-.voice .hear { display: none; align-items: center; gap: calc(var(--u) * 2.5); height: calc(var(--u) * 18); }
+.voice { display: none; position: absolute; left: 50%; translate: -50%; bottom: calc(var(--u) * 10); width: min(calc(var(--u) * 460), 94%); height: calc(var(--u) * 36); border-radius: calc(var(--u) * 18); background: rgba(20,27,32,.92); align-items: center; gap: calc(var(--u) * 10); padding: 0 calc(var(--u) * 13); }
+.voice > .i { opacity: .75; } .voice > .i:first-of-type { margin-left: auto; }
+.voice .hear { display: flex; align-items: center; gap: calc(var(--u) * 2.5); height: calc(var(--u) * 18); }
 .hear span { width: calc(var(--u) * 2.5); height: 40%; border-radius: 9px; background: #fff; animation: hear .5s ease-in-out infinite alternate; }
 .hear span:nth-child(2n) { animation-duration: .38s; } .hear span:nth-child(3) { animation-duration: .62s; }
 @keyframes hear { to { height: 100%; } }
@@ -123,8 +123,7 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 .notes footer { margin: auto calc(var(--u) * -12) 0; padding: calc(var(--u) * 11) calc(var(--u) * 12) 0; border-top: 1px solid rgba(255,255,255,.13); font-size: .87em; color: rgba(255,255,255,.66); display: flex; justify-content: space-between; } .notes footer b { color: #fff; font-weight: 500; }
 /* Its settings */
 .win[data-notes=off] { grid-template-columns: calc(var(--u) * 232) 1fr; } .win[data-notes=off] .notes { display: none; }
-.win[data-voicebar=off] .voice { display: none; }
-.win[data-voice=on] .hear { display: flex; } .win[data-voice=on] .voice > i { background: var(--accent); }
+.win[data-voice=on] .voice { display: flex; } .win[data-voice=on] .bar .mic { color: #fff; }
 .strip { display: none; grid-column: 1 / -1; align-items: center; gap: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 8); }
 .strip .tab { background: rgba(255,255,255,.05); } .strip .tab.on { background: rgba(255,255,255,.16); } .strip .sq { width: calc(var(--u) * 34); justify-content: center; padding-inline: 0; } .strip .end { margin-left: auto; }
 .win[data-tabs=top] { grid-template: calc(var(--u) * 36) auto 1fr / 1fr calc(var(--u) * 246); } .win[data-tabs=top] .side { display: none; } .win[data-tabs=top] .strip { display: flex; }
@@ -202,6 +201,9 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
   <symbol id="gear" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.5"/><circle cx="9" cy="9" r="2"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.700 3.700l1.400 1.400M12.900 12.900l1.400 1.400M3.700 14.300l1.400-1.400M12.900 5.100l1.400-1.400"/></symbol>
   <symbol id="mic" viewBox="0 0 18 18"><rect x="6.5" y="1.5" width="5" height="9" rx="2.5" fill="currentColor"/><path d="M3.5 8.5a5.5 5.5 0 0 0 11 0M9 14v2.5"/></symbol>
   <symbol id="up" viewBox="0 0 18 18"><path d="M9 15V3M4 8l5-5 5 5" stroke-width="2"/></symbol>
+  <symbol id="cup" viewBox="0 0 18 18"><path d="M3 5h10v4.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4ZM13 6h1a2 2 0 0 1 0 4.5h-1M3 16h10"/></symbol>
+  <symbol id="laptop" viewBox="0 0 18 18"><rect x="3.5" y="3.5" width="11" height="8" rx="1.5"/><path d="M1.5 14.5h15"/></symbol>
+  <symbol id="close" viewBox="0 0 18 18"><path d="m4.5 4.5 9 9m0-9-9 9"/></symbol>
   <symbol id="check" viewBox="0 0 18 18"><path d="m4 9.5 3.5 3.5L14 5.5"/></symbol>
 </svg>
 
@@ -234,7 +236,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
       <div class="list">
         <button data-step="pins" aria-current="true"><h3>Pin the tabs you use every day</h3><p><span>Drag a tab to the top, or press ⌘D. It becomes a tile with its own icon and is there each time you open Ocarina.</span></p></button>
         <button data-step="notes" aria-current="false"><h3>Write notes beside the chat</h3><p><span>Add a decision or a checkpoint in the panel on the right. The notes belong to that chat and return when you resume it.</span></p></button>
-        <button data-step="voice" aria-current="false"><h3>Speak instead of typing</h3><p><span>Press ⇧⌘Space and talk. Ocarina learns which English accent it hears you best in, fixes misheard words, and sends on Return.</span></p></button>
+        <button data-step="voice" aria-current="false"><h3>Speak instead of typing</h3><p><span>Press ⇧⌘Space or the mic and talk. Ocarina learns which English accent it hears you best in, fixes misheard words, and sends on Return.</span></p></button>
       </div>
       <div class="track"><div class="hold"><div class="lit">
         <div class="light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -251,7 +253,6 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
     <div class="dials">
       <div>Tabs <span class="seg"><button data-tabs="left" aria-pressed="true">Left</button><button data-tabs="top" aria-pressed="false">Top</button></span></div>
       <button class="sw" role="switch" aria-checked="true" data-flip="notes">Notes</button>
-      <button class="sw" role="switch" aria-checked="true" data-flip="voicebar">Voice bar</button>
     </div>
     <div class="lit">
       <div class="light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -265,7 +266,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
     <h2>Also in Ocarina</h2>
     <dl>
       <div><dt>Your tabs come back</dt><dd>Quit, crash or run out of battery, and the same tabs reopen. Claude chats resume, and plain terminals show what was last on screen.</dd></div>
-      <div><dt>Shut the lid</dt><dd>Turn on “Stay awake with the lid closed” and the agent keeps working. On battery, the Mac sleeps as usual at 10%.</dd></div>
+      <div><dt>Shut the lid</dt><dd>Turn on “Awake, Lid Shut” in the side panel and the agent keeps working. On battery, the Mac sleeps as usual at 10%.</dd></div>
       <div><dt>Tabs named for the job</dt><dd>A chat about the cart is called “Fix the cart total”, with the project underneath. Rename one yourself and it stays that way.</dd></div>
       <div><dt>216 skills to add</dt><dd>A skill is a folder of instructions your agent reads. Describe the job in the Skills search and press Add.</dd></div>
       <div><dt>A look before you paste</dt><dd>Paste several lines and Ocarina shows them to you first, so nothing runs by surprise.</dd></div>
@@ -302,11 +303,11 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
 </div></footer>
 
 <template id="win"><div class="win" role="img" aria-label="The Ocarina window: pinned tabs and open chats on the left, a Claude Code chat in the middle, notes on the right">
-  <div class="bar"><b></b><b></b><b></b><svg class="i"><use href="#panel"/></svg><span>Fix the cart total</span><svg class="i"><use href="#panelr"/></svg></div>
+  <div class="bar"><b></b><b></b><b></b><svg class="i"><use href="#panel"/></svg><span>Fix the cart total</span><svg class="i mic"><use href="#mic"/></svg><svg class="i"><use href="#panelr"/></svg></div>
   <div class="strip">
     <div class="tab sq"><svg class="i"><use href="#cart"/></svg></div><div class="tab sq"><svg class="i"><use href="#globe"/></svg></div><div class="tab sq"><svg class="i"><use href="#book"/></svg></div>
     <div class="tab on"><svg class="i"><use href="#todo"/></svg>Fix the cart total</div><div class="tab"><svg class="i"><use href="#todo"/></svg>Rewrite the intro</div><div class="tab"><svg class="i"><use href="#shell"/></svg>Dev server</div><div class="tab"><svg class="i"><use href="#plus"/></svg></div>
-    <div class="tab end"><svg class="i"><use href="#stack"/></svg></div><div class="tab"><svg class="i"><use href="#gear"/></svg></div>
+    <div class="tab end on"><svg class="i"><use href="#cup"/></svg></div><div class="tab"><svg class="i"><use href="#laptop"/></svg></div><div class="tab"><svg class="i"><use href="#stack"/></svg></div><div class="tab"><svg class="i"><use href="#gear"/></svg></div>
   </div>
   <div class="side">
     <svg class="mark" viewBox="0 0 390 70"><use href="#name"/></svg>
@@ -315,7 +316,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
     <div class="tab on"><svg class="i"><use href="#todo"/></svg><div>Fix the cart total<small>Shop</small></div><em></em></div>
     <div class="tab"><svg class="i"><use href="#todo"/></svg><div>Rewrite the intro<small>Portfolio</small></div></div>
     <div class="tab"><svg class="i"><use href="#shell"/></svg>Dev server</div>
-    <div class="end"><div class="tab quiet"><svg class="i"><use href="#stack"/></svg>Skills<u>12</u></div><div class="tab quiet"><svg class="i"><use href="#gear"/></svg>Settings<u>⌘,</u></div></div>
+    <div class="end"><div class="tab quiet"><svg class="i"><use href="#cup"/></svg>Always Awake<i class="mini on"></i></div><div class="tab quiet"><svg class="i"><use href="#laptop"/></svg>Awake, Lid Shut<i class="mini"></i></div><div class="tab quiet"><svg class="i"><use href="#stack"/></svg>Skills<u>12</u></div><div class="tab quiet"><svg class="i"><use href="#gear"/></svg>Settings<u>⌘,</u></div></div>
   </div>
   <div class="main">
     <div class="pane term"><b>&gt; Fix the checkout page. The total doesn’t change when someone picks a different quantity.</b>
@@ -330,7 +331,7 @@ Found it. The quantity box never tells the total that it changed, so the total k
 The total now updates as soon as the quantity changes. I also stopped the box from accepting zero.
 
 <b>&gt; </b><span class="caret"></span></div>
-    <div class="pane voice"><i><svg class="i"><use href="#mic"/></svg></i><div class="hear"><span></span><span></span><span></span><span></span><span></span></div><p>Speak instead of typing</p><u>⇧⌘Space</u></div>
+    <div class="pane voice"><div class="hear"><span></span><span></span><span></span><span></span><span></span></div><p>Listening…</p><svg class="i"><use href="#close"/></svg><svg class="i"><use href="#up"/></svg></div>
   </div>
   <div class="pane notes">
     <header>Notes<small>1 of 2 reached</small></header>
@@ -352,11 +353,9 @@ The total now updates as soon as the quantity changes. I also stopped the box fr
   var steps = [].slice.call(document.querySelectorAll("[data-step]")), now = "", timer;
   function speak(on) {
     clearInterval(timer);
-    var line = win.querySelector(".voice p"), hint = win.querySelector(".voice u"), use = win.querySelector(".voice > i use");
+    var line = win.querySelector(".voice p");
     win.dataset.voice = on ? "on" : "off";
-    use.setAttribute("href", on ? "#up" : "#mic");
-    hint.textContent = on ? "Return to send" : "⇧⌘Space";
-    line.textContent = on ? "Listening…" : "Speak instead of typing";
+    line.textContent = "Listening…";
     if (!on) return;
     var words = "Now do the same for the shipping cost".split(" "), n = 0;
     timer = setInterval(function () {
