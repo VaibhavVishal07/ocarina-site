@@ -66,8 +66,7 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 .fold { position: relative; isolation: isolate; padding: 124px 0 88px; text-align: center; overflow: clip; }
 .fold h1 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.1; }
 .acts { display: flex; gap: 22px; justify-content: center; align-items: center; margin-top: 24px; font-size: 15px; color: rgba(255,255,255,.86); }
-.word { display: block; width: min(100%, 1120px); margin: 48px auto 0; color: #fff; }
-.fold .stage { position: relative; margin-top: clamp(28px, 3.4vw, 48px); }
+.fold .stage { position: relative; z-index: 1; margin-top: clamp(44px, 5vw, 72px); }
 
 /* The app's window, drawn. One unit is one point in the real one. */
 .stage { container-type: inline-size; text-align: left; }
@@ -143,11 +142,12 @@ section { position: relative; }
 .list p span { overflow: hidden; } .list button[aria-current=true] { color: var(--ink); border-color: var(--ink); } .list button:hover { color: var(--ink); }
 .list button[aria-current=true] p { grid-template-rows: 1fr; opacity: 1; } .list button[aria-current=true] p span { padding-top: 10px; }
 .track { position: relative; height: 230vh; } .track .hold { position: sticky; top: calc(50vh - 290px); }
+.lit > .light { inset: -22% 0; }
 .lit { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; padding: 44px; clip-path: inset(0 round 28px); }
 
 /* The rest, plainly */
 .also { padding: 150px 0 0; } .also dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; margin-top: 56px; }
-.also dl div { padding: 26px 0; border-top: 1px solid var(--line); } .also dt { font-size: 21px; font-weight: 500; letter-spacing: -.015em; } .also dd { color: var(--soft); margin: 6px 0 0; max-width: 54ch; text-wrap: pretty; }
+.also dl div { padding: 26px 0; border-top: 1px solid var(--line); } .also dl div:last-child:nth-child(odd) { grid-column: 1 / -1; } .also dt { font-size: 21px; font-weight: 500; letter-spacing: -.015em; } .also dd { color: var(--soft); margin: 6px 0 0; max-width: 54ch; text-wrap: pretty; }
 
 .setup { padding: 150px 0 0; text-align: center; } .setup .sub { color: var(--soft); margin: 14px auto 0; text-wrap: balance; }
 .dials { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; margin: 34px 0 40px; font-size: 16px; }
@@ -160,9 +160,11 @@ section { position: relative; }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font-size: 19px; font-weight: 500; } .faq summary::-webkit-details-marker { display: none; }
 .faq summary .i { color: var(--soft); transition: transform .2s; } .faq [open] summary .i { transform: rotate(45deg); } .faq details p { color: var(--soft); padding: 0 48px 24px 0; max-width: 62ch; }
 
-.end-cap { position: relative; isolation: isolate; text-align: center; padding: 210px 0 130px; overflow: clip; }
-.end-cap .light { border-radius: 50% 50% 0 0 / 34% 34% 0 0; } .end-cap p { margin: 16px 0 30px; color: rgba(255,255,255,.86); }
-footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } footer.page .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; } footer.page span { margin-right: auto; } footer.page a:hover { color: #fff; }
+/* The same light, coming up from below. It has no edge, and the footer sits in it. */
+.close { position: relative; isolation: isolate; overflow: clip; }
+.close .light { inset: 0 0 -70px; background: radial-gradient(75% 82% at 50% 100%, rgba(63,156,198,.62) 0, rgba(43,124,164,.44) 28%, rgba(26,86,117,.24) 54%, rgba(16,58,81,.08) 78%, transparent 100%); }
+.end-cap { text-align: center; padding: 120px 0 190px; } .end-cap p { margin: 16px 0 30px; color: rgba(255,255,255,.86); }
+footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px; } footer.page .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; } footer.page span { margin-right: auto; } footer.page a:hover { color: #fff; }
 
 @media (max-width: 960px) {
   .scroll, .faq { grid-template-columns: 1fr; gap: 36px; } .also dl { grid-template-columns: 1fr; }
@@ -171,7 +173,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); } .nav { gap: 18px; } .nav .opt { display: none; }
-  .fold { padding: 108px 0 64px; } .acts { flex-direction: column; gap: 14px; } .fold .stage { margin-top: 24px; } .word { margin-top: 32px; }
+  .fold { padding: 108px 0 64px; } .acts { flex-direction: column; gap: 14px; } .fold .stage { margin-top: 40px; }
   #stepwin { height: 420px; aspect-ratio: auto; } #stepwin .win { --z: 1.25; } #stepwin .win[data-look=voice] { right: -192px; } #stepwin .voice { width: 280px; }
   .setup .lit { padding: 14px; } .setup .win { --u: calc(100cqw / 1080); width: 100cqw; }
   .dials { display: grid; justify-content: stretch; } .dials > * { justify-content: space-between; }
@@ -193,7 +195,6 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
   <symbol id="gear" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.5"/><circle cx="9" cy="9" r="2"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.700 3.700l1.400 1.400M12.900 12.900l1.400 1.400M3.700 14.300l1.400-1.400M12.900 5.100l1.400-1.400"/></symbol>
   <symbol id="mic" viewBox="0 0 18 18"><rect x="6.5" y="1.5" width="5" height="9" rx="2.5" fill="currentColor"/><path d="M3.5 8.5a5.5 5.5 0 0 0 11 0M9 14v2.5"/></symbol>
   <symbol id="up" viewBox="0 0 18 18"><path d="M9 15V3M4 8l5-5 5 5" stroke-width="2"/></symbol>
-  <symbol id="dial" viewBox="0 0 18 18"><path d="M4 14.5a7.2 7.2 0 1 1 10 0M9 10l3-4"/></symbol>
   <symbol id="laptop" viewBox="0 0 18 18"><rect x="3.5" y="3.5" width="11" height="8" rx="1.5"/><path d="M1.5 14.5h15"/></symbol>
   <symbol id="close" viewBox="0 0 18 18"><path d="m4.5 4.5 9 9m0-9-9 9"/></symbol>
   <symbol id="check" viewBox="0 0 18 18"><path d="m4 9.5 3.5 3.5L14 5.5"/></symbol>
@@ -211,12 +212,13 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
 <header class="fold">
   <div class="light" aria-hidden="true"></div>
   <div class="wrap">
+    <div class="lead">
     <h1>A terminal you don’t have to learn.</h1>
     <div class="acts">
       <a class="get big" href="https://github.com/VaibhavVishal07/Ocarina-Terminal/releases/latest/download/Ocarina-macOS-universal.zip">Download for Mac</a>
       <span>Free and open source, macOS 14 and later</span>
     </div>
-    <svg class="word" viewBox="0 0 390 70" aria-hidden="true"><use href="#name"/></svg>
+    </div>
     <div class="stage" data-win></div>
   </div>
 </header>
@@ -260,7 +262,6 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
       <div><dt>Your tabs come back</dt><dd>Quit, crash or run out of battery, and the same tabs reopen. Claude chats resume, and plain terminals show what was last on screen.</dd></div>
       <div><dt>Shut the lid</dt><dd>Turn on “Awake on Lid Closed” in the side panel and the agent keeps working. On battery, the Mac sleeps as usual at 10%.</dd></div>
       <div><dt>Tabs named for the job</dt><dd>A chat about the cart is called “Fix the cart total”, with the project underneath. Rename one yourself and it stays that way.</dd></div>
-      <div><dt>What you have used</dt><dd>The side panel shows the tokens this agent has used and the time its allowance refreshes.</dd></div>
       <div><dt>A look before you paste</dt><dd>Paste several lines and Ocarina shows them to you first, so nothing runs by surprise.</dd></div>
       <div><dt>Errors in plain words</dt><dd>When a command fails, press Explain This and Claude tells you what broke and what to type next.</dd></div>
     </dl>
@@ -279,8 +280,9 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
 </section>
 </main>
 
+<div class="close">
+<div class="light" aria-hidden="true"></div>
 <div class="end-cap">
-  <div class="light" aria-hidden="true"></div>
   <div class="wrap">
     <h2>Open it and start typing.</h2>
     <p>Or press ⌘E and start talking.</p>
@@ -293,6 +295,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
   <a href="https://github.com/VaibhavVishal07/Ocarina-Terminal/releases">Releases</a>
   <a href="https://buymeacoffee.com/ocarina">Buy me a coffee</a>
 </div></footer>
+</div>
 
 <template id="win"><div class="win" role="img" aria-label="The Ocarina window: pinned tabs and open chats on the left, a Claude Code chat in the middle, tasks on the right">
   <div class="bar"><b></b><b></b><b></b><svg class="i"><use href="#panel"/></svg><span>Fix the cart total</span><svg class="i"><use href="#panelr"/></svg></div>
@@ -308,7 +311,7 @@ footer.page { padding: 34px 0 40px; color: var(--soft); font-size: 15px; } foote
     <div class="tab on"><svg class="i"><use href="#todo"/></svg><div>Fix the cart total<small>Shop</small></div><em></em></div>
     <div class="tab"><svg class="i"><use href="#todo"/></svg><div>Rewrite the intro<small>Portfolio</small></div></div>
     <div class="tab"><svg class="i"><use href="#shell"/></svg>Dev server</div>
-    <div class="end"><div class="tab quiet"><svg class="i"><use href="#dial"/></svg>1.4M tokens<u>↻ 6:15 PM</u></div><div class="tab quiet"><svg class="i"><use href="#laptop"/></svg>Awake on Lid Closed<i class="mini"></i></div><div class="tab quiet"><svg class="i"><use href="#gear"/></svg>Settings<u>⌘,</u></div></div>
+    <div class="end"><div class="tab quiet"><svg class="i"><use href="#laptop"/></svg>Awake on Lid Closed<i class="mini"></i></div><div class="tab quiet"><svg class="i"><use href="#gear"/></svg>Settings<u>⌘,</u></div></div>
   </div>
   <div class="main">
     <div class="pane term"><b>&gt; Fix the checkout page. The total doesn’t change when someone picks a different quantity.</b>
@@ -385,6 +388,42 @@ The total now updates as soon as the quantity changes. I also stopped the box fr
     if (Math.abs(y - last) < 6) return;
     nav.classList.toggle("away", y > last && y > 160); last = y;
   }, { passive: true });
+
+  // Depth. The light sits furthest back and moves least, the words are in the
+  // middle, the windows are in front. Position comes from the scroll alone, so
+  // it runs backwards on the way up, and it is off for anyone who asked for less motion.
+  var still = matchMedia("(prefers-reduced-motion: reduce)"), queued = false;
+  var sky = document.querySelector(".fold .light"), lead = document.querySelector(".lead"), front = document.querySelector(".fold .stage");
+  var panels = [].map.call(document.querySelectorAll(".lit"), function (lit) {
+    return { box: lit, light: lit.querySelector(".light"), win: lit.querySelector("#setwin") };
+  });
+  var close = document.querySelector(".close"), dawn = close.querySelector(".light"), last_word = close.querySelector(".end-cap");
+  function shift(node, y) { node.style.transform = y ? "translate3d(0," + Math.round(y * devicePixelRatio) / devicePixelRatio + "px,0)" : ""; }
+  function depth() {
+    queued = false;
+    var off = still.matches, y = Math.max(0, scrollY), h = innerHeight, k = wide.matches ? 1 : .5;
+    if (y < h * 2) {
+      shift(sky, off ? 0 : y * .45); shift(lead, off ? 0 : y * .42 * k); shift(front, off ? 0 : y * -.1 * k);
+      lead.style.opacity = off ? "" : Math.max(0, 1 - y / 340);
+    }
+    panels.forEach(function (panel) {
+      var box = panel.box.getBoundingClientRect();
+      if (box.bottom < -100 || box.top > h + 100) return;
+      // -1 as it comes in at the bottom of the screen, 1 as it leaves at the top.
+      var at = Math.max(-1, Math.min(1, (h / 2 - box.top - box.height / 2) / ((h + box.height) / 2)));
+      if (!panel.win && wide.matches) at = place() * 2 - 1;
+      shift(panel.light, off ? 0 : at * box.height * .2);
+      if (panel.win) shift(panel.win, off ? 0 : at * -28 * k);
+    });
+    var end = close.getBoundingClientRect();
+    if (end.top < h) {
+      var left = Math.max(0, Math.min(1, (end.bottom - h) / end.height));
+      shift(dawn, off ? 0 : left * 220 * k); shift(last_word, off ? 0 : left * -90 * k);
+    }
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(depth); } }
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); still.addEventListener("change", ask);
+  depth();
 
   // The same switches the app has.
   var set = document.querySelector("#setwin .win");
