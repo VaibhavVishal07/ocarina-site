@@ -21,13 +21,13 @@ await ev(`(async () => {
   document.getElementById('desk').append(win);
   await document.fonts.ready;
 })()`);
-const shot = async (name, clip) => { await z(250); const r = await c('Page.captureScreenshot', clip ? {clip: {...clip, scale: 1}} : {}); fs.writeFileSync(`${OUT}/${name}.png`, Buffer.from(r.data, 'base64')); };
+const shot = async (name, clip) => { await z(250); const r = await c('Page.captureScreenshot', clip ? {clip: {scale: 1, ...clip}} : {}); fs.writeFileSync(`${OUT}/${name}.png`, Buffer.from(r.data, 'base64')); };
 await shot('now');
 const box = async q => ev(`(() => { const b = document.querySelector('${q}').getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom].map(n => +n.toFixed(1)); })()`);
 console.log('switch', await box('.side .mini'), 'its row', await box('.side .end .tab'), 'chat', await box('.main'), 'tasks', await box('.tasks'));
 // Speaking: only the strip along the bottom of the chat changes.
 await ev(`document.querySelector('.win').dataset.voice = 'on'; document.querySelectorAll('.hear span').forEach((n, i) => { n.style.animation = 'none'; n.style.height = [45, 90, 60, 100, 50][i] + '%'; }); document.querySelector('.voice p').innerHTML = '<span id=words>Now do the same for the shipping cost</span>'`);
-console.log('bar', await box('.voice'), 'words', await box('#words')); await shot('voice', {x: 316, y: 620, width: 504, height: 73});
+console.log('bar', await box('.voice'), 'words', await box('#words')); await shot('voice', {x: 316, y: 620, width: 504, height: 73, scale: 2});
 await ev(`document.querySelector('.win').dataset.voice = 'off'`);
 await ev(`document.querySelector('.term').style.visibility = 'visible'; document.head.insertAdjacentHTML('beforeend', '<style id=mute>.term, .term * { color: transparent !important } .caret { background: none !important }</style>')`);
 await shot('blank'); await ev(`document.getElementById('mute').remove()`);

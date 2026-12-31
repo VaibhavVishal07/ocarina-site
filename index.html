@@ -78,7 +78,7 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 /* The film: one laptop, and the scroll plays it. */
 .film { position: relative; }
 .film .hold { position: relative; isolation: isolate; overflow: clip; padding: 124px 0 88px; }
-.film .sky { z-index: -3; } .film canvas, .film .night, .film .flare, .huge { display: none; }
+.film .sky { z-index: -3; } .film canvas, .film .night, .film .flare, .say br, .say[data-name=awake] { display: none; }
 .lead { text-align: center; } .film h1 { font-size: clamp(38px, 6.6vw, 96px); line-height: 1; letter-spacing: -.045em; }
 .lead .sub { margin: 16px auto 0; max-width: 62ch; font-size: clamp(16px, 1.4vw, 19px); color: rgba(255,255,255,.9); text-wrap: balance; }
 .acts { display: flex; gap: 22px; justify-content: center; align-items: center; margin-top: 26px; font-size: 15px; color: rgba(255,255,255,.86); }
@@ -86,7 +86,7 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 /* One feature, three or four words. */
 .says { display: grid; gap: clamp(28px, 5vw, 64px); padding: clamp(72px, 10vw, 140px) 24px clamp(64px, 9vw, 120px); text-align: center; } .say { font-size: clamp(38px, 7vw, 100px); line-height: 1; letter-spacing: -.045em; }
 
-.live .film { height: 1065vh; height: 1065svh; } .live .film .hold { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; background: #04070a; }
+.live .film { height: 1100vh; height: 1100svh; } .live .film .hold { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; background: #04070a; }
 .live .film .sky { inset: -4% -2% -34%; opacity: 0; }
 .live .film canvas { display: block; position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
 .live .film .night { display: block; position: absolute; inset: -20% -4%; z-index: -4; background: radial-gradient(44% 38% at 50% 58%, rgba(35,104,143,.62), rgba(18,60,86,.26) 55%, transparent); }
@@ -99,8 +99,8 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 /* Set as large as the room allows (film.js measures it), with the laptop standing in front. */
 .live .says { display: contents; }
 .live .say { position: absolute; z-index: 0; left: 0; top: 0; display: flex; gap: .19em; white-space: nowrap; font-weight: 500; line-height: .98; letter-spacing: -.05em; opacity: 0; visibility: hidden; }
+.live .say[data-name=awake] { display: flex; } .live .say.front { z-index: 2; } @media (max-aspect-ratio: 4/5) { .live .say { text-align: center; } .live .say br { display: inline; } }
 .live .say span { display: block; padding: 0 .05em .16em; margin: 0 -.05em -.16em; color: transparent; background: linear-gradient(180deg, #fff 30%, rgba(178,220,242,.62) 96%); background-clip: text; -webkit-background-clip: text; will-change: transform; }
-.live .huge { display: block; position: absolute; z-index: 0; inset: 0 0 auto; text-align: center; font-weight: 500; font-size: min(47vw, 84svh); line-height: 1; letter-spacing: -.055em; opacity: 0; visibility: hidden; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.06)); background-clip: text; -webkit-background-clip: text; }
 #features { position: absolute; top: 0; } .live #features { top: calc(125vh + 96px); top: calc(125svh + 96px); }
 
 /* The app's window, drawn. One unit is one point in the real one. */
@@ -168,7 +168,7 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
 
 @media (max-width: 960px) {
   .faq { grid-template-columns: 1fr; gap: 28px; padding: 112px 0 90px; }
-  .live .huge { font-size: 62vw; top: 19svh; } .live .film .night { background: radial-gradient(90% 26% at 50% 56%, rgba(35,104,143,.6), rgba(18,60,86,.24) 55%, transparent); }
+  .live .film .night { background: radial-gradient(90% 26% at 50% 56%, rgba(35,104,143,.6), rgba(18,60,86,.24) 55%, transparent); }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); } .nav { gap: 18px; } .nav .opt { display: none; }
@@ -176,7 +176,7 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
   .faq details p { padding-right: 0; }
 }
 @media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) {
-  .live .lead { top: 84px; } .live .lead h1 { font-size: 36px; } .live .huge { font-size: 80svh; top: 4svh; }
+  .live .lead { top: 84px; } .live .lead h1 { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
@@ -216,7 +216,6 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
     <div class="light sky" aria-hidden="true"></div>
     <div class="night" aria-hidden="true"></div>
     <div class="flare" aria-hidden="true"></div>
-    <div class="huge empty" aria-hidden="true">0%</div>
     <canvas aria-hidden="true"></canvas>
     <div class="lead">
       <h1>Your friendly terminal.</h1>
@@ -231,11 +230,12 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
     </div>
     <div class="says">
       <h2 class="say" data-name="tabs" data-side="left" data-from=".74" data-to="1.86"><span>Tabs name</span> <span>themselves</span></h2>
-      <h2 class="say" data-name="tasks" data-side="right" data-from="1.86" data-to="2.96"><span>See what’s</span> <span>finished</span></h2>
-      <h2 class="say" data-name="voice" data-from="2.94" data-to="3.9"><span>Speak</span> <span>to type</span></h2>
-      <h2 class="say" data-name="awake" data-side="left" data-from="4.1" data-to="5.25"><span>Awake on</span> <span>Lid Closed</span></h2>
-      <h2 class="say" data-name="shut" data-stack data-from="5.61" data-to="7.25"><span>Agent keeps</span> <span>working</span></h2>
-      <h2 class="say" data-name="back" data-from="8.65" data-to="99"><span>Your tabs</span> <span>come back</span></h2>
+      <h2 class="say" data-name="tasks" data-side="right" data-from="1.86" data-to="2.92"><span>See what’s</span> <span>done</span></h2>
+      <h2 class="say front" data-name="voice" data-stack data-from="2.98" data-to="3.96"><span>Talk instead</span> <span>of typing</span></h2>
+      <h2 class="say" data-name="awake" data-side="left" data-from="4.1" data-to="5.25"><span>Turn</span> <span>this on</span></h2>
+      <h2 class="say" data-name="shut" data-stack data-gap=".5" data-from="5.5" data-to="7.3"><span>Lid down.</span> <span>Agent keeps <br>working.</span></h2>
+      <h2 class="say" data-name="off" data-from="7.76" data-to="9"><span>Mac</span> <span>switched off?</span></h2>
+      <h2 class="say" data-name="back" data-from="9.02" data-to="99"><span>Your work</span> <span>is saved</span></h2>
     </div>
   </div>
   <i id="features"></i>
