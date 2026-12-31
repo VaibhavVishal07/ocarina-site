@@ -1,5 +1,5 @@
-// Photographs the page's own drawing of the app, in four states, for the
-// laptop's screen.
+// Photographs the page's own drawing of the app, in the states the
+// laptop's screen shows.
 //   node tools/screens.mjs   (with the site served on :5396; writes PNGs to $OUT)
 import {spawn} from 'child_process'; import fs from 'fs';
 const OUT = process.env.OUT, z = ms => new Promise(r => setTimeout(r, ms));
@@ -21,12 +21,18 @@ await ev(`(async () => {
   document.getElementById('desk').append(win);
   await document.fonts.ready;
 })()`);
-const shot = async name => { await z(250); const r = await c('Page.captureScreenshot'); fs.writeFileSync(`${OUT}/${name}.png`, Buffer.from(r.data, 'base64')); };
+const shot = async (name, clip) => { await z(250); const r = await c('Page.captureScreenshot', clip ? {clip: {...clip, scale: 1}} : {}); fs.writeFileSync(`${OUT}/${name}.png`, Buffer.from(r.data, 'base64')); };
 await shot('now');
+const box = async q => ev(`(() => { const b = document.querySelector('${q}').getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom].map(n => +n.toFixed(1)); })()`);
+console.log('switch', await box('.side .mini'), 'its row', await box('.side .end .tab'), 'chat', await box('.main'), 'tasks', await box('.tasks'));
+// Speaking: only the strip along the bottom of the chat changes.
+await ev(`document.querySelector('.win').dataset.voice = 'on'; document.querySelectorAll('.hear span').forEach((n, i) => { n.style.animation = 'none'; n.style.height = [45, 90, 60, 100, 50][i] + '%'; }); document.querySelector('.voice p').innerHTML = '<span id=words>Now do the same for the shipping cost</span>'`);
+console.log('bar', await box('.voice'), 'words', await box('#words')); await shot('voice', {x: 316, y: 620, width: 504, height: 73});
+await ev(`document.querySelector('.win').dataset.voice = 'off'`);
 await ev(`document.querySelector('.term').style.visibility = 'visible'; document.head.insertAdjacentHTML('beforeend', '<style id=mute>.term, .term * { color: transparent !important } .caret { background: none !important }</style>')`);
 await shot('blank'); await ev(`document.getElementById('mute').remove()`);
 await ev(`(() => { const t = document.querySelector('.tasks'); const tick = '<i class=tick><svg class=i><use href="#check"/></svg></i>';
-  t.innerHTML = '<header>Tasks</header><h5>Finished</h5>' + [['Fix the total on the checkout page','1:26 AM'],['Update the shipping cost too','12:58 AM'],['Test every page on a phone','12:31 AM'],['Keep the cart after a refresh','4:10 PM'],['Add a dark mode switch','3:26 PM'],['Write the sign-up tests','2:58 PM']].map(x => '<div class=task>' + tick + '<div>' + x[0] + '<small>' + x[1] + '</small></div></div>').join(''); })()`);
+  t.innerHTML = '<header>Tasks</header><h5>Finished</h5>' + [['Fix the total on the checkout page','1:26 AM'],['Update the shipping cost','12:58 AM'],['Test on a phone','12:31 AM'],['Keep the cart after a refresh','4:10 PM'],['Add a dark mode switch','3:26 PM'],['Write the sign-up tests','2:58 PM']].map(x => '<div class=task>' + tick + '<div>' + x[0] + '<small>' + x[1] + '</small></div></div>').join(''); })()`);
 await shot('done');
 await ev(`document.querySelectorAll('.win .pin, .win .side > .tab, .win .side .end, .win .main, .win .tasks').forEach(n => n.style.visibility = 'hidden')`);
 await shot('bare');

@@ -52,7 +52,7 @@ async function start() {
   scene.environment = pmrem.fromScene(room, .035).texture; pmrem.dispose();
 
   const loader = new THREE.TextureLoader(), cut = small.matches ? "-s" : "";
-  const [now, done, bare, blank] = await Promise.all(["now", "done", "bare", "blank"].map(async name => {
+  const [now, done, bare, blank, voice] = await Promise.all(["now", "done", "bare", "blank", "voice"].map(async name => {
     const t = await loader.loadAsync("media/" + name + cut + ".webp");
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
   }));
@@ -112,10 +112,11 @@ async function start() {
   // drawing and never tinted by the room. Positions are in the drawing's pixels.
   const face = new THREE.Group(); face.rotation.x = Math.PI / 2; face.position.set(0, -.0035, SH / 2 + .12); lid.add(face);
   const screen = new THREE.ShaderMaterial({ transparent: true, uniforms: {
-    now: { value: now }, done: { value: done }, bare: { value: bare }, blank: { value: blank },
+    now: { value: now }, done: { value: done }, bare: { value: bare }, blank: { value: blank }, voice: { value: voice },
+    bar: { value: 0 }, heard: { value: 0 }, flip: { value: 0 },
     after: { value: 0 }, on: { value: 1 }, typed: { value: 0 }, back: { value: 1 }, spot: { value: new THREE.Vector4(0, 0, 1, 1) }, dim: { value: 0 }
   }, vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: `
-    varying vec2 v; uniform sampler2D now, done, bare, blank; uniform float after, on, typed, back, dim; uniform vec4 spot;
+    varying vec2 v; uniform sampler2D now, done, bare, blank, voice; uniform float after, on, typed, back, dim, bar, heard, flip; uniform vec4 spot;
     float edge(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
     void main(){
       vec2 p = vec2(v.x * 1152., (1. - v.y) * 720.);
@@ -128,6 +129,20 @@ async function start() {
           full = mix(texture2D(blank, v).rgb, full, shown);
           if (line == head && p.x > x && p.x < x + 8. && fract((p.y - 108.2) / 24.3) > .12 && fract((p.y - 108.2) / 24.3) < .86) full = vec3(.62);
         }
+      }
+      // Speaking: the bar grows out of the microphone, and the words arrive one after another.
+      if (bar > 0. && p.x > 316. && p.x < 820. && p.y > 620. && p.y < 693.) {
+        vec2 q = vec2((p.x - 316.) / 504., 1. - (p.y - 620.) / 73.); float said = mix(384., 668., heard);
+        if (p.x > said && p.x < 700.) q.x = 384. / 504.;
+        float left = mix(757., 332.2, bar), d = edge(p - vec2((left + 805.) * .5, 655.), vec2((805. - left) * .5, 24.), 24.);
+        full = mix(full, texture2D(voice, q).rgb, (1. - smoothstep(-.6, .6, d)) * smoothstep(0., .15, bar));
+      }
+      // The switch, off until it is pressed.
+      if (flip < 1. && p.x > 260. && p.x < 295. && p.y > 612. && p.y < 637.) {
+        vec3 under = texture2D(now, vec2(254. / 1152., v.y)).rgb;
+        vec3 track = mix(mix(under, vec3(1.), .13), vec3(.0762, .3325, .9131), flip);
+        full = mix(under, track, 1. - smoothstep(-.5, .5, edge(p - vec2(277.4, 624.4), vec2(14.4, 8.4), 8.4)));
+        full = mix(full, vec3(1.), 1. - smoothstep(-.5, .5, length(p - vec2(mix(271.5, 283.4, flip), 624.4)) - 6.6));
       }
       // Coming back on: each column fills from the top, left to right.
       float col = p.x < 316. ? 0. : p.x < 822. ? .22 : .44;
@@ -172,43 +187,75 @@ async function start() {
 
   /* ---------- the story, in screens of scroll ---------- */
   // The laptop always faces you. tilt is how far the camera looks down, far its
-  // distance, y how low the laptop sits, lid how open it is. dock takes the
-  // camera to the glass, square on, close enough to read.
-  const END = 8.1, OPEN = 1.88;
+  // distance, y how low the laptop sits, lid how open it is, under how much it
+  // hangs below its words. With a frame, the camera is square to the glass and
+  // the laptop slides to where that feature's words leave room for it.
+  const END = 9.65, OPEN = 1.88;
   const shots = [
-    { t: 0,    tilt: .13, far: 9.2,  up: .74, y: 0,   lid: OPEN, dock: 0 },
-    { t: .12,  tilt: .13, far: 9.2,  up: .74, y: 0,   lid: OPEN, dock: 0 },
-    { t: .95,  tilt: .2,  far: 7,    up: .9,  y: 0,   lid: OPEN, dock: 1 },
-    { t: 2.55, tilt: .2,  far: 7,    up: .9,  y: 0,   lid: OPEN, dock: 1 },
-    { t: 3.15, tilt: .26, far: 10,   up: .5,  y: .06, lid: 1.6,  dock: 0 },
-    { t: 3.7,  tilt: .4,  far: 10,   up: .02, y: .12, lid: 0,    dock: 0 },
-    { t: 4.85, tilt: .54, far: 9,    up: .02, y: .1,  lid: 0,    dock: 0 },
-    { t: 5.5,  tilt: .16, far: 9.6,  up: .72, y: .02, lid: OPEN, dock: 0 },
-    { t: 5.95, tilt: .13, far: 10.6, up: .74, y: 0,   lid: OPEN, dock: 0 },
-    { t: 6.5,  tilt: .12, far: 10.2, up: .74, y: 0, lid: OPEN, dock: 0 },
-    { t: 7.35, tilt: .2,  far: 7,    up: .9,  y: 0,   lid: OPEN, dock: 1 },
-    { t: END,  tilt: .2,  far: 7,    up: .9,  y: 0,   lid: OPEN, dock: 1 }
-  ];
+    { t: 0,    tilt: .13, far: 9.2,  up: .74, lid: OPEN },
+    { t: .12,  tilt: .13, far: 9.2,  up: .74, lid: OPEN },
+    { t: .95,  frame: "tabs" },  { t: 1.6,  frame: "tabs" },
+    { t: 2.1,  frame: "tasks" }, { t: 2.7,  frame: "tasks" },
+    { t: 3.2,  frame: "voice" }, { t: 3.8,  frame: "voice" },
+    { t: 4.35, frame: "awake" }, { t: 5,    frame: "awake" },
+    { t: 5.45, tilt: .26, far: 9.6,  up: .5,  y: .06, lid: 1.5, under: .3 },
+    { t: 5.95, tilt: .42, far: 8.6,  up: .02, lid: 0, under: 1 },
+    { t: 7.05, tilt: .56, far: 7.8,  up: .02, lid: 0, under: 1 },
+    { t: 7.65, tilt: .16, far: 9.6,  up: .72, y: .02, lid: OPEN },
+    { t: 8.05, tilt: .13, far: 10.6, up: .74, lid: OPEN },
+    { t: 8.5,  tilt: .12, far: 10.2, up: .74, lid: OPEN },
+    { t: 9.05, frame: "back" }, { t: END, frame: "back" }
+  ].map(s => ({ tilt: .2, far: 7, up: .9, y: 0, lid: OPEN, under: 0, ...s, dock: s.frame ? 1 : 0 }));
+  // What to light on the glass, in the drawing's pixels.
+  const lit = { tabs: [23, 86, 312, 520], tasks: [829, 86, 1125, 693], voice: [330, 629, 807, 681], awake: [23, 602, 311, 647], back: [0, 0, 1152, 720] };
   function shot(t) {
     let i = 0; while (i < shots.length - 2 && t > shots[i + 1].t) i++;
     const a = shots[i], b = shots[i + 1], k = ease(clamp((t - a.t) / (b.t - a.t))), o = {};
-    for (const name in a) o[name] = mix(a[name], b[name], k); return o;
+    for (const name in a) if (typeof a[name] === "number") o[name] = mix(a[name], b[name], k);
+    // The light on the glass goes out while the laptop slides, and comes up on the next thing.
+    if (a.x0 !== b.x0 || a.y0 !== b.y0) { const near = k < .5 ? a : b; for (const name of ["x0", "y0", "x1", "y1"]) o[name] = near[name]; o.dim = near.dim * Math.abs(k * 2 - 1); }
+    return o;
   }
 
-  const beats = [...film.querySelectorAll(".beat")].map(node => ({ node, from: +node.dataset.from, to: +node.dataset.to }));
   const head = film.querySelector(".lead"), sky = film.querySelector(".sky"), night = film.querySelector(".night"), flare = film.querySelector(".flare");
-  const items = [...film.querySelectorAll(".night-list .task")], state = film.querySelector(".huge.state"), flat_ = film.querySelector(".huge.empty");
+  const says = [...film.querySelectorAll(".say")].map(node => ({ node, lines: [...node.children], from: +node.dataset.from, to: +node.dataset.to, side: node.dataset.side, name: node.dataset.name }));
+  const flat_ = film.querySelector(".huge.empty");
   const eye = new THREE.Vector3(), aim = new THREE.Vector3(), up = new THREE.Vector3(), glassEye = new THREE.Vector3(), glassAim = new THREE.Vector3(), glassUp = new THREE.Vector3(), corner = new THREE.Vector3();
-  let width = 0, height = 0, t = 0, goal = 0, played = 0, intro = 0, px = 0, py = 0, mx = 0, my = 0, running = false, seen = false, free = [], headEnd = 0;
+  let width = 0, height = 0, t = 0, goal = 0, played = 0, intro = 0, px = 0, py = 0, mx = 0, my = 0, running = false, seen = false, headEnd = 0, hang = 0;
 
-  function middle(t) {
-    let i = 0; while (i < free.length - 2 && t > free[i + 1][0]) i++;
-    const [a, b] = [free[i], free[i + 1]]; return mix(a[1], b[1], ease(clamp((t - a[0]) / (b[0] - a[0]))));
+  // Sets the words as large as they go, then finds the laptop's place around them.
+  function arrange() {
+    const tall = width / height < .8, frames = {};
+    for (const say of says) {
+      const { node, side } = say, stack = tall || side || "stack" in node.dataset, css = node.style;
+      css.fontSize = "100px"; css.gap = stack ? "0" : ""; css.flexDirection = stack ? "column" : "row"; css.alignItems = side && !tall ? "flex-start" : "center";
+      const ems = node.offsetWidth / 100, room = tall ? .9 : side ? .5 : .88, cap = tall ? .125 : side ? .25 : stack ? .215 : .27;
+      const size = Math.min(width * room / ems, height * cap); css.fontSize = size + "px"; say.size = size;
+      const high = size * .98 * (stack ? 2 : 1), wide = node.offsetWidth;
+      const x = side && !tall ? side === "left" ? width * .05 : width * .95 - wide : (width - wide) / 2, y = side && !tall ? (height - high) * .5 : Math.max(tall ? 72 : 24, height * (tall ? say.name === "shut" ? .2 : .1 : .07));
+      say.x = x; say.y = y; say.end = y + high;
+      const top = say.end - size * .06, rim = .063;
+      let sw, cx = width / 2, cy;
+      if (tall) {
+        const [zoom, u] = { tabs: [2.5, .18], tasks: [2.5, .82], voice: [2, .493], awake: [2.1, .22], back: [.98, .5] }[say.name] || [1, .5];
+        sw = width * zoom; if (say.name === "voice" || say.name === "awake") sw = Math.min(sw, (height - top) * .97 / (.625 + rim)); // both sit at the foot of the screen
+        cx = width / 2 + (.5 - u) * sw; cy = top + sw * (rim + .3125);
+      } else if (side) {
+        sw = width * 1.12; cx = side === "left" ? width * .57 + sw / 2 : width * .43 - sw / 2;
+        cy = say.name === "awake" ? height * .84 - sw * .3125 : height * .1 + sw * (rim + .3125);
+      } else { sw = Math.min(width * .76, (height - top) * .97 / (.625 + rim)); cy = top + sw * (rim + .3125); }
+      frames[say.name] = { sw, cx: cx - width / 2, cy: cy - height / 2 };
+      if (say.name === "shut") hang = say.end + size * .04;
+    }
+    shots.forEach((s, i) => {
+      const near = s.frame || (shots[i + 1] || s).frame || (shots[i - 1] || s).frame || "back", [x0, y0, x1, y1] = lit[near];
+      Object.assign(s, frames[near], { x0, y0, x1, y1, dim: s.frame && near !== "back" ? 1 : 0 });
+    });
   }
   function measure() {
     width = stage.clientWidth; height = stage.clientHeight;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(width, height, false); camera.aspect = width / height;
-    free = beats.map(b => [(b.from + b.to) / 2, (b.node.offsetTop + 40) / height - 1]); headEnd = head.offsetTop + head.offsetHeight; wake();
+    arrange(); headEnd = head.offsetTop + head.offsetHeight; wake();
   }
   function where() { goal = clamp(-film.getBoundingClientRect().top / innerHeight, 0, END); wake(); }
 
@@ -224,20 +271,23 @@ async function start() {
 
     // Camera: around the laptop, or square to the glass.
     eye.set(Math.sin(turn) * Math.cos(tilt) * far, s.up + Math.sin(tilt) * far, Math.cos(turn) * Math.cos(tilt) * far); aim.set(0, s.up, 0); up.set(0, 1, 0);
-    const look = tall ? [.143, .49, .85] : [.5, .5, .5], a = span(t, 1.42, 1.62), b = span(t, 1.96, 2.16), again = span(t, 3, 4), seat = mix(mix(mix(look[0], look[1], a), look[2], b), look[1], again);
-    const show = tall ? height * .56 * 1.6 : Math.min(width, height * 1.6) * .95, back = SW * width / show / (2 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect);
-    glassAim.set((seat - .5) * SW, 0, 0); face.localToWorld(glassAim); glassUp.set(0, 1, 0).transformDirection(face.matrixWorld); glassEye.set(0, 0, 1).transformDirection(face.matrixWorld).multiplyScalar(back).add(glassAim);
+    const back = SW * width / s.sw / (2 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect);
+    glassAim.set(0, 0, 0); face.localToWorld(glassAim); glassUp.set(0, 1, 0).transformDirection(face.matrixWorld); glassEye.set(0, 0, 1).transformDirection(face.matrixWorld).multiplyScalar(back).add(glassAim);
     camera.position.lerpVectors(eye, glassEye, s.dock); aim.lerp(glassAim, s.dock); camera.up.lerpVectors(up, glassUp, s.dock).normalize(); camera.lookAt(aim);
     camera.clearViewOffset(); camera.updateMatrixWorld();
     // At the top of the page the laptop starts just under the button, however tall the page is.
     corner.set(0, 2.1, -D / 2 - .6).project(camera);
-    const under = headEnd + (tall ? 24 : 36) - (1 - corner.y) / 2 * height, rest = tall ? middle(t) * height / 2 : s.y * height / 2;
-    camera.setViewOffset(width, height, 0, -mix(rest, mix(rest, under, swing(past(.3, 1.9))), first), width, height);
+    const under = headEnd + (tall ? 24 : 36) - (1 - corner.y) / 2 * height;
+    let peak = -9; for (const z of [0, D]) for (const y of [0, LID]) peak = Math.max(peak, corner.set(0, y, z).applyMatrix4(lid.matrixWorld).project(camera).y);
+    const rest = mix(mix(s.y * height / 2, hang - (1 - peak) / 2 * height, s.under), s.cy, s.dock);
+    camera.setViewOffset(width, height, -s.cx * s.dock, -mix(rest, mix(rest, under, swing(past(.3, 1.9))), first), width, height);
 
     // Power, and what is on the glass.
-    const off = span(t, 5.62, 5.7) * (1 - span(t, 6.42, 6.56)), power = (1 - off) * past(.6, 1.0), u = screen.uniforms;
-    u.on.value = power; u.after.value = t > 4.2 ? 1 : 0; u.typed.value = t > .5 ? 17 : mix(2, 17.01, past(2.2, 5.6)); u.back.value = t > 5.66 ? span(t, 6.5, 7.2) : 1;
-    u.dim.value = span(t, .95, 1.12) * (1 - span(t, 2.45, 2.62)) * (tall ? .6 : 1); u.spot.value.set(mix(mix(23, 316, a), 829, b), 86, mix(mix(312, 819, a), 1125, b), mix(mix(698, 693, a), 693, b));
+    const off = span(t, 7.73, 7.81) * (1 - span(t, 8.45, 8.59)), power = (1 - off) * past(.6, 1.0), u = screen.uniforms;
+    u.on.value = power; u.after.value = t > 6.35 ? 1 : 0; u.typed.value = t > .5 ? 17 : mix(2, 17.01, past(2.2, 5.6)); u.back.value = t > 7.79 ? span(t, 8.53, 9.2) : 1;
+    u.dim.value = s.dim * (tall ? .8 : 1); u.spot.value.set(s.x0, s.y0, s.x1, s.y1);
+    u.bar.value = span(t, 3.02, 3.26) * (1 - span(t, 3.86, 4)); u.heard.value = clamp((t - 3.24) / .42);
+    u.flip.value = span(t, 4.57, 4.75);
     const angle = -lid.rotation.x, shut = 1 - clamp(angle / .5), moving = span(angle, .01, .3) * (1 - span(angle, .55, 1.5)), beam = power * moving * (1 - s.dock);
     beams.forEach(l => { l.m.opacity = beam * l.k * .12; l.o.visible = beam > .004; });
     wash.opacity = power * (1 - shut) * (.2 + beam * .5); backlight.opacity = power * .9; mark.opacity = mix(.5, 1, shut) * (1 - off * .92);
@@ -247,20 +297,23 @@ async function start() {
     scene.environmentRotation.y = (1 - settle) * 2.2 + t * .42;
 
     // The page around it.
-    const lead = clamp(t / .36), dusk = Math.max(span(t, 3.0, 3.65) * (1 - span(t, 4.95, 5.4)), off, span(t, 5.6, 5.66) * (1 - span(t, 6.45, 7.0)));
+    const lead = clamp(t / .36), dusk = Math.max(span(t, 5.3, 5.9) * (1 - span(t, 7.15, 7.55)), off, span(t, 7.71, 7.77) * (1 - span(t, 8.5, 9)));
     head.style.opacity = 1 - lead; head.style.transform = `translate3d(0,${-t * height * .4}px,0) scale(${1 + t * .12})`; head.style.visibility = lead >= 1 ? "hidden" : "";
     sky.style.opacity = (1 - dusk) * past(.7, 2.1) * mix(1, .62, s.dock); sky.style.transform = `translate3d(${mx * -14}px,${-t * height * .03}px,0) scale(${mix(1.25, 1, settle)})`;
     night.style.opacity = 1 - off; night.style.transform = `translate3d(${mx * -22}px,0,0)`;
     flare.style.opacity = beam * .85; flare.style.transform = `translate3d(-50%,-50%,0) scale(${.6 + moving * .6})`;
-    beats.forEach(b => {
-      const show = Math.min(clamp((t - b.from) / .16), clamp((b.to - t) / .14));
-      b.node.style.opacity = show; b.node.style.visibility = show > 0 ? "visible" : "hidden"; b.node.style.setProperty("--in", `${(1 - ease(show)) * (t < (b.from + b.to) / 2 ? 46 : -30)}px`);
+    // Words come out from behind the laptop: up from under it, or sideways from its edge.
+    says.forEach(({ node, lines, from, to, side, size, x, y }) => {
+      const gone = clamp((t - to + .2) / .2), here = t > from && gone < 1; node.style.visibility = here ? "visible" : "hidden"; if (!here) return;
+      const away = side && !tall ? side === "left" ? 1 : -1 : 0, drift = (from + .9 - t) * height * .035;
+      node.style.opacity = 1 - gone; node.style.transform = `translate3d(${x - away * ease(gone) * width * .08 + mx * 14}px,${y + (away ? drift : 0) - (away ? 0 : ease(gone) * size * .5)}px,0)`;
+      lines.forEach((line, i) => {
+        const k = 1 - swing(clamp((t - from - i * .07) / .36)); line.style.opacity = clamp((1 - k) * 4);
+        line.style.transform = away ? `translate3d(${away * k * width * .5}px,0,0)` : `translate3d(0,${k * size * 1.5}px,0) scale(${1 - k * .08})`;
+      });
     });
-    const work = clamp((t - 3.72) / 1.02), word = work > .98 ? "Done" : "Working";
-    if (state.textContent !== word) state.textContent = word;
     const big = (node, from, to, t0) => { const show = span(t, from, from + .28) * (1 - span(t, to - .22, to)); node.style.opacity = show; node.style.visibility = show > 0 ? "visible" : "hidden"; node.style.transform = `translate3d(${mx * 18}px,${(t0 - t) * height * .09}px,0) scale(${mix(1.14, 1, span(t, from, from + .5))})`; };
-    big(state, 3.3, 5.1, 4.2); big(flat_, 5.66, 6.56, 6.1);
-    items.forEach((item, i) => item.classList.toggle("done", work > (i + 1) / items.length - .02));
+    big(flat_, 7.77, 8.65, 8.15);
     renderer.render(scene, camera);
   }
 

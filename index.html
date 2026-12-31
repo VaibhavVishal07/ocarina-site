@@ -69,16 +69,6 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 .nav .get { height: 36px; padding: 0 14px; }
 .get.big { height: 52px; padding: 0 24px; border-radius: 14px; font-size: 17px; }
 
-/* Glass. Lit along its top edge, and by the pointer where there is one. */
-.glass {
-  position: relative; border-radius: 26px; transform-style: preserve-3d;
-  background: linear-gradient(170deg, rgba(196,226,242,.13) 0, rgba(170,208,228,.06) 100%);
-  backdrop-filter: blur(30px) saturate(1.2); -webkit-backdrop-filter: blur(30px) saturate(1.2);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.22), 0 40px 80px -36px rgba(0,8,16,.85);
-}
-.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(190,225,242,.1), transparent 70%); }
-.glass:hover::before { opacity: 1; }
-
 /* Two far-off lights behind the whole page, for the glass to bend. */
 .ambient { position: fixed; inset: -20vh 0; z-index: -2; pointer-events: none; }
 .ambient i { position: absolute; width: 90vw; height: 90vw; max-width: 1300px; max-height: 1300px; border-radius: 50%; will-change: transform; }
@@ -88,15 +78,15 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 /* The film: one laptop, and the scroll plays it. */
 .film { position: relative; }
 .film .hold { position: relative; isolation: isolate; overflow: clip; padding: 124px 0 88px; }
-.film .sky { z-index: -3; } .film canvas, .film .night, .film .flare, .night-list { display: none; }
+.film .sky { z-index: -3; } .film canvas, .film .night, .film .flare, .huge { display: none; }
 .lead { text-align: center; } .film h1 { font-size: clamp(38px, 6.6vw, 96px); line-height: 1; letter-spacing: -.045em; }
 .lead .sub { margin: 16px auto 0; max-width: 62ch; font-size: clamp(16px, 1.4vw, 19px); color: rgba(255,255,255,.9); text-wrap: balance; }
 .acts { display: flex; gap: 22px; justify-content: center; align-items: center; margin-top: 26px; font-size: 15px; color: rgba(255,255,255,.86); }
 .film .flat { margin-top: 64px; }
-.beats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; } .beat { padding: 30px 32px 32px; }
-.beat h2 { font-size: clamp(28px, 3.1vw, 44px); } .beat p { margin-top: 14px; color: rgba(255,255,255,.84); font-size: 18px; text-wrap: pretty; }
+/* One feature, three or four words. */
+.says { display: grid; gap: clamp(28px, 5vw, 64px); padding: clamp(72px, 10vw, 140px) 24px clamp(64px, 9vw, 120px); text-align: center; } .say { font-size: clamp(38px, 7vw, 100px); line-height: 1; letter-spacing: -.045em; }
 
-.live .film { height: 910vh; height: 910svh; } .live .film .hold { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; background: #04070a; }
+.live .film { height: 1065vh; height: 1065svh; } .live .film .hold { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; background: #04070a; }
 .live .film .sky { inset: -4% -2% -34%; opacity: 0; }
 .live .film canvas { display: block; position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
 .live .film .night { display: block; position: absolute; inset: -20% -4%; z-index: -4; background: radial-gradient(44% 38% at 50% 58%, rgba(35,104,143,.62), rgba(18,60,86,.26) 55%, transparent); }
@@ -105,18 +95,13 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 /* Said when the lid is up, a line at a time. */
 .live .lead > * { transition: opacity .7s, transform .95s cubic-bezier(.16,1,.3,1), filter .7s; } .live .lead > :nth-child(2) { transition-delay: .1s; } .live .lead > :nth-child(3) { transition-delay: .55s; }
 .live:not(.open) .lead > * { opacity: 0; transform: translateY(46px) scale(.97); filter: blur(12px); } .nav { transition: translate .28s cubic-bezier(.3,.7,.1,1), opacity .6s; } .live:not(.open) .nav { opacity: 0; }
-.live .film .flat { display: none; } .live .beats { display: block; margin: 0; }
-.live .beat { position: absolute; z-index: 3; left: var(--at, 50%); bottom: clamp(20px, 4svh, 40px); width: min(880px, 100% - 48px); padding: 24px 30px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px 36px; align-items: center; opacity: 0; visibility: hidden; transform: translate3d(-50%, var(--in, 0px), 0); }
-.live .beat h2 { font-size: clamp(24px, 2.3vw, 34px); } .live .beat p { margin: 0; font-size: 17px; }
-.live .beat.reading { background: linear-gradient(170deg, rgba(30,52,66,.82), rgba(17,33,44,.86)); width: min(760px, 100% - 48px); }
-/* What the agent is doing, and the battery, as big as the room. The laptop stands in front. */
-.huge { display: none; } .live .huge { display: block; position: absolute; z-index: 0; inset: clamp(64px, 11svh, 120px) 0 auto; text-align: center; font-weight: 500; font-size: min(23vw, 42svh); line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; opacity: 0; visibility: hidden; white-space: nowrap; color: transparent; background: linear-gradient(180deg, #fff 8%, rgba(140,200,230,.42) 92%); background-clip: text; -webkit-background-clip: text; will-change: transform; }
-.live .huge.state { font-size: min(21vw, 40svh); padding-bottom: .12em; } .night-list .setting { --u: 1.1px; display: flex; align-items: center; gap: 12px; font-weight: 500; } .night-list .mini { margin: 0; }
-.live .huge.empty { font-size: min(47vw, 84svh); top: 0; background-image: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.06)); }
-.live .night-list { display: flex; white-space: nowrap; justify-content: space-between; gap: 20px; grid-column: 1 / -1; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14); font-size: 15px; }
-.night-list .task { padding: 0; gap: 11px; align-items: center; color: rgba(255,255,255,.72); font-weight: 400; }
-.night-list .tick { width: 17px; height: 17px; margin: 0; font-size: 11px; background: none; border: 2px dotted var(--accent); transition: background-color .3s; } .night-list .tick .i { opacity: 0; }
-.night-list .done { color: #fff; } .night-list .done .tick { background: #fff; border: 0; } .night-list .done .tick .i { opacity: 1; }
+.live .film .flat { display: none; }
+/* Set as large as the room allows (film.js measures it), with the laptop standing in front. */
+.live .says { display: contents; }
+.live .say { position: absolute; z-index: 0; left: 0; top: 0; display: flex; gap: .19em; white-space: nowrap; font-weight: 500; line-height: .98; letter-spacing: -.05em; opacity: 0; visibility: hidden; }
+.live .say span { display: block; padding: 0 .05em .16em; margin: 0 -.05em -.16em; color: transparent; background: linear-gradient(180deg, #fff 30%, rgba(178,220,242,.62) 96%); background-clip: text; -webkit-background-clip: text; will-change: transform; }
+.live .huge { display: block; position: absolute; z-index: 0; inset: 0 0 auto; text-align: center; font-weight: 500; font-size: min(47vw, 84svh); line-height: 1; letter-spacing: -.055em; opacity: 0; visibility: hidden; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.06)); background-clip: text; -webkit-background-clip: text; }
+#features { position: absolute; top: 0; } .live #features { top: calc(125vh + 96px); top: calc(125svh + 96px); }
 
 /* The app's window, drawn. One unit is one point in the real one. */
 .stage { container-type: inline-size; text-align: left; }
@@ -164,72 +149,11 @@ h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; }
 .task.now { color: #fff; font-weight: 500; } .task.now small { font-weight: 400; }
 .tick { width: round(var(--u) * 14, 1px); height: round(var(--u) * 14, 1px); margin-top: .12em; border-radius: 50%; background: rgba(255,255,255,.55); color: #12202a; flex: none; display: grid; place-content: center; font-size: .75em; } .tick .i { stroke-width: 2.6; }
 .now .tick { background: none; border: 2px dotted var(--accent); }
-/* Its settings */
-.win[data-tasks=off] { grid-template-columns: round(var(--u) * 232, 1px) 1fr; } .win[data-tasks=off] .tasks { display: none; }
+/* Speaking, for the laptop's screen */
 .win[data-voice=on] .voice { display: flex; } .win[data-voice=on] .talk { display: none; }
-.strip { display: none; grid-column: 1 / -1; align-items: center; gap: round(var(--u) * 6, 1px); padding-bottom: round(var(--u) * 8, 1px); }
-.strip .tab { margin: 0; min-height: round(var(--u) * 32, 1px); background: rgba(255,255,255,.05); } .strip .tab.on { background: rgba(255,255,255,.16); } .strip .sq { width: round(var(--u) * 34, 1px); justify-content: center; padding-inline: 0; } .strip .end { margin-left: auto; }
-.win[data-tabs=top] { grid-template: round(var(--u) * 36, 1px) auto 1fr / 1fr round(var(--u) * 246, 1px); } .win[data-tabs=top] .side { display: none; } .win[data-tabs=top] .strip { display: flex; }
-.win[data-tabs=top][data-tasks=off] { grid-template-columns: 1fr; }
-/* The steps lay the window out larger instead of scaling a picture of it, so
-   its type and lines stay as sharp as the rest of the page. */
-@property --z { syntax: "<number>"; inherits: true; initial-value: 1; }
-#stepwin { aspect-ratio: 1080 / 640; }
-.lit > #stepwin { container-type: inline-size; }
-#stepwin .win { --u: calc(max(100cqw, 700px) / 1080 * var(--z)); width: calc(max(100cqw, 700px) * var(--z)); --z: 1.7; position: absolute; transition: --z .6s cubic-bezier(.3,.7,.1,1); }
-#stepwin .win[data-look=pins] { left: 0; top: 0; }
-#stepwin .win[data-look=tasks] { right: 0; top: 0; }
-#stepwin .win[data-look=voice] { right: -28%; bottom: 0; }
-
-/* Three things, one window */
-section { position: relative; }
-.stage#stepwin { position: relative; }
-.steps { padding: 170px 0 0; } .steps h2 { text-align: center; }
-.scroll { display: grid; grid-template-columns: 340px 1fr; gap: 72px; margin-top: 72px; }
-.list { position: sticky; top: calc(50vh - 200px); align-self: start; display: grid; gap: 34px; padding-bottom: 22vh; }
-.list button { padding-left: 22px; border-left: 2px solid transparent; color: var(--faint); transition: color .25s, border-color .25s; }
-.list h3 { font-size: 24px; line-height: 1.2; } .list p { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s, opacity .3s; opacity: 0; color: var(--soft); font-size: 16px; }
-.list p span { overflow: hidden; } .list button[aria-current=true] { color: var(--ink); border-color: var(--ink); } .list button:hover { color: var(--ink); }
-.list button[aria-current=true] p { grid-template-rows: 1fr; opacity: 1; } .list button[aria-current=true] p span { padding-top: 10px; }
-.track { position: relative; height: 230vh; } .track .hold { position: sticky; top: calc(50vh - 290px); }
-.lit > .light { inset: -22% 0; }
-.tilt { perspective: 1800px; }
-.lit { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.3); position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; padding: 44px; clip-path: inset(0 round 28px); }
-
-/* Two ways to walk away from it */
-.saved { padding: 170px 0 0; } .saved .sub, .help .sub, .keys .sub { color: var(--soft); margin: 18px 0 0; max-width: 48ch; font-size: 18px; text-wrap: pretty; }
-.ways { margin-top: 150px; padding: 0 44px 16px; } .ways table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.ways th, .ways td { text-align: left; vertical-align: top; padding: 20px 24px 20px 0; font-weight: 400; } .ways tbody tr { border-top: 1px solid var(--line); }
-.ways col:first-child { width: 24%; } .ways thead th { font-size: 28px; font-weight: 500; letter-spacing: -.02em; padding-bottom: 28px; } .ways tbody th { color: var(--soft); } .ways td { font-size: 18px; text-wrap: pretty; }
-.ways img { display: block; width: min(330px, 100%); height: 250px; object-fit: contain; object-position: 0 100%; margin: -110px 0 26px; will-change: transform; }
-
-/* Before and after Return */
-.help { padding: 170px 0 0; } .cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 56px; perspective: 1800px; }
-.card { grid-column: span 3; padding: 30px 32px 34px; display: flex; flex-direction: column; } .card.full { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px 56px; align-items: center; }
-.card { transform: translate3d(0, var(--ry, 0px), 0); }
-.said .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .04em .03em .16em; margin: -.04em -.03em -.16em; } .said .w > span { display: inline-block; transform: translateY(112%) rotate(4deg); transform-origin: 0 100%; transition: transform .8s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i) * 45ms); }
-.said.now .w > span { transform: none; }
-.card h3 { font-size: 26px; line-height: 1.15; } .card p { color: var(--soft); margin-top: 10px; text-wrap: pretty; }
-.demo { font-size: 14px; line-height: 1.4; } .card:not(.full) .demo { margin-top: auto; padding-top: 30px; }
-.sheetlet { border-radius: 16px; padding: 18px; background: rgba(9,20,28,.72); box-shadow: inset 0 0 0 1px rgba(255,255,255,.13), 0 24px 44px -18px rgba(0,8,14,.8); }
-.sheetlet strong { font-weight: 600; font-size: 16px; } .sheetlet pre { font: 400 13px/1.7 var(--mono); padding: 11px 13px; margin: 13px 0; border-radius: 9px; background: rgba(0,0,0,.34); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); white-space: pre-wrap; }
-.sheetlet .row { display: flex; align-items: center; gap: 9px; } .sheetlet .row + .row { margin-top: 14px; } .push { margin-left: auto; }
-.btn { padding: 5px 13px; border-radius: 8px; background: rgba(255,255,255,.14); white-space: nowrap; } .btn.go { background: #2f7fdc; }
-.red { width: 8px; height: 8px; border-radius: 50%; background: #ff6b61; flex: none; }
-.names { display: grid; gap: 12px; } .names > div { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; gap: 14px; } .names q { quotes: none; color: rgba(255,255,255,.74); font-size: 15px; } .names .tab { background: rgba(255,255,255,.14); margin: 0; padding: 9px 14px; border-radius: 12px; gap: 11px; font-size: 15px; box-shadow: inset 0 1px 0 rgba(255,255,255,.2); } .names .tab small { font-size: 13px; } .names > div > .i { opacity: .6; }
-
-.keys { padding: 170px 0 0; } .keys .wrap { display: grid; grid-template-columns: 340px 1fr; gap: 72px; align-items: start; }
-.keys dl { margin: 0; padding: 12px 34px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; } .keys dl div { display: flex; justify-content: space-between; gap: 16px; padding: 17px 0; } .keys dl div:nth-child(n+3) { border-top: 1px solid var(--line); }
-.keys dd { margin: 0; color: var(--soft); letter-spacing: .06em; white-space: nowrap; }
-
-.setup { padding: 170px 0 0; text-align: center; } .setup .sub { color: var(--soft); margin: 14px auto 0; text-wrap: balance; }
-.dials { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; margin: 34px 0 40px; font-size: 16px; }
-.dials > * { display: inline-flex; align-items: center; gap: 12px; }
-.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.09); } .seg button { padding: 5px 14px; border-radius: 7px; color: var(--soft); font-size: 15px; } .seg [aria-pressed=true] { background: rgba(255,255,255,.18); color: #fff; }
-.sw::after { content: ""; width: 42px; height: 25px; border-radius: 99px; background: radial-gradient(circle at 12.5px, #fff 9.5px, transparent 10.5px) rgba(255,255,255,.2); transition: background-color .2s; } .sw[aria-checked=true]::after { background: radial-gradient(circle at 29.5px, #fff 9.5px, transparent 10.5px) var(--accent); }
 
 .faq { padding: 170px 0 150px; display: grid; grid-template-columns: 340px 1fr; gap: 72px; }
-.faq > div { padding: 10px 34px; } .faq details + details { border-top: 1px solid var(--line); }
+.faq details + details { border-top: 1px solid var(--line); }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font-size: 19px; font-weight: 500; } .faq summary::-webkit-details-marker { display: none; }
 .faq summary .i { color: var(--soft); transition: transform .2s; } .faq [open] summary .i { transform: rotate(45deg); } .faq details p { color: var(--soft); padding: 0 48px 24px 0; max-width: 62ch; }
 
@@ -237,35 +161,22 @@ section { position: relative; }
 .close { position: relative; isolation: isolate; overflow: clip; }
 .close .light { inset: 0 0 -70px; background: radial-gradient(75% 82% at 50% 100%, rgba(63,156,198,.62) 0, rgba(43,124,164,.44) 28%, rgba(26,86,117,.24) 54%, rgba(16,58,81,.08) 78%, transparent 100%); }
 .end-cap { position: relative; text-align: center; padding: 60px 0 170px; }
+.end-cap h2 { font-size: clamp(48px, 9vw, 132px); line-height: 1; letter-spacing: -.05em; }
 .end-cap img { display: block; width: min(620px, 86%); height: auto; margin: 0 auto 30px; will-change: transform; }
 .end-cap .wrap { position: relative; } .end-cap p { margin: 16px 0 30px; color: rgba(255,255,255,.86); }
 footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px; } footer.page .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; } footer.page span { margin-right: auto; } footer.page a:hover { color: #fff; }
 
 @media (max-width: 960px) {
-  .scroll, .faq, .keys .wrap { grid-template-columns: 1fr; gap: 36px; }
-  .track { height: auto; order: -1; } .track .hold, .list { position: static; padding-bottom: 0; } .list { gap: 26px; }
-  .lit { padding: 24px 0 24px 24px; } .steps, .saved, .help, .setup, .keys { padding-top: 112px; } .faq { padding: 112px 0 90px; }
-  .card, .card.full { grid-column: 1 / -1; display: flex; } .card .demo { margin-top: 0; padding-top: 26px; } .card.full { gap: 0; align-items: stretch; }
-  .live .film { height: 860vh; height: 860svh; }
-  .live .beat, .live .beat.reading { bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; width: min(560px, 100% - 32px); padding: 20px 22px 22px; grid-template-columns: 1fr; gap: 8px; }
-  .live .beat h2 { font-size: clamp(24px, 6.4vw, 34px); } .live .beat p { font-size: 16px; }
-  .live .night-list { flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 13px; font-size: 14.5px; } .live .huge.state { font-size: 23vw; top: 12svh; } .live .huge.empty { font-size: 62vw; top: 9svh; } .live .film .night { background: radial-gradient(90% 26% at 50% 46%, rgba(35,104,143,.6), rgba(18,60,86,.24) 55%, transparent); }
+  .faq { grid-template-columns: 1fr; gap: 28px; padding: 112px 0 90px; }
+  .live .huge { font-size: 62vw; top: 19svh; } .live .film .night { background: radial-gradient(90% 26% at 50% 56%, rgba(35,104,143,.6), rgba(18,60,86,.24) 55%, transparent); }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); } .nav { gap: 18px; } .nav .opt { display: none; }
-  .film .hold { padding: 108px 0 64px; } .acts { flex-direction: column; gap: 12px; } .beats { grid-template-columns: 1fr; } .film .flat { margin-top: 40px; }
-  #stepwin { height: 420px; aspect-ratio: auto; } #stepwin .win { --z: 1.25; } #stepwin .win[data-look=voice] { right: -192px; } #stepwin .voice { width: 280px; }
-  .setup .lit { padding: 14px; } .setup .win { --u: calc(100cqw / 1080); width: 100cqw; }
-  .dials { display: grid; justify-content: stretch; } .dials > * { justify-content: space-between; }
-  .card { padding: 24px 20px 22px; } .card h3 { font-size: 23px; } .names > div { grid-template-columns: 1fr; gap: 7px; } .names > div > .i { display: none; } .names > div + div { margin-top: 12px; }
-  .faq > div { padding: 4px 20px; } .faq details p { padding-right: 0; }
-  .keys dl { grid-template-columns: 1fr; padding: 6px 20px; } .keys dl div:nth-child(2) { border-top: 1px solid var(--line); }
-  .ways { margin-top: 96px; padding: 0 20px 8px; } .ways table, .ways thead, .ways tbody { display: block; } .ways colgroup, .ways thead td { display: none; }
-  .ways tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; } .ways th, .ways td { padding: 0 0 16px; font-size: 16px; } .ways tbody tr { padding-top: 14px; } .ways tbody th { grid-column: 1 / -1; padding-bottom: 5px; font-size: 15px; }
-  .ways thead th { font-size: 21px; padding-bottom: 18px; } .ways img { height: 120px; margin: -50px 0 14px; }
+  .film .hold { padding: 108px 0 64px; } .acts { flex-direction: column; gap: 12px; } .film .flat { margin-top: 40px; }
+  .faq details p { padding-right: 0; }
 }
 @media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) {
-  .live .lead { top: 84px; } .live .lead h1 { font-size: 36px; } .live .beat, .live .beat.reading { width: min(700px, 100% - 32px); grid-template-columns: 1fr 1.3fr; padding: 12px 18px; bottom: 10px; } .live .beat h2 { font-size: 19px; } .live .beat p { font-size: 13.5px; line-height: 1.35; } .live .night-list { display: none; } .live .huge.state { font-size: 36svh; top: 7svh; } .live .huge.empty { font-size: 80svh; top: 0; }
+  .live .lead { top: 84px; } .live .lead h1 { font-size: 36px; } .live .huge { font-size: 80svh; top: 4svh; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
@@ -305,12 +216,11 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
     <div class="light sky" aria-hidden="true"></div>
     <div class="night" aria-hidden="true"></div>
     <div class="flare" aria-hidden="true"></div>
-    <div class="huge state" aria-hidden="true">Working</div>
     <div class="huge empty" aria-hidden="true">0%</div>
     <canvas aria-hidden="true"></canvas>
     <div class="lead">
       <h1>Your friendly terminal.</h1>
-      <p class="sub">Run Claude Code, Codex or Gemini on your Mac. Your agent keeps working when you shut the lid, and your tabs come back if your Mac switches off.</p>
+      <p class="sub">Run Claude Code, Codex or Gemini on your Mac.</p>
       <div class="acts">
         <a class="get big" href="https://github.com/VaibhavVishal07/Ocarina-Terminal/releases/latest/download/Ocarina-macOS-universal.zip">Download for Mac</a>
         <span>Free and open source, macOS 14 and later</span>
@@ -318,118 +228,27 @@ footer.page { padding: 34px 0 40px; color: rgba(255,255,255,.8); font-size: 15px
     </div>
     <div class="wrap">
       <div class="stage flat" data-win></div>
-      <div class="beats">
-        <div class="beat glass reading" style="--at:min(60%, 100% - 404px)" data-from=".9" data-to="1.5"><h2>See all your chats on the left</h2><p>Ocarina names each chat after what you asked for. Pin the ones you use every day.</p></div>
-        <div class="beat glass reading" data-from="1.52" data-to="2.04"><h2>Talk to your agent here</h2><p>Use Claude Code, Codex or Gemini with the account you already have.</p></div>
-        <div class="beat glass reading" style="--at:max(40%, 404px)" data-from="2.06" data-to="2.6"><h2>Check its progress here</h2><p>The Tasks panel lists what you asked Claude to do and what it has finished.</p></div>
-        <div class="beat glass" data-from="3.5" data-to="5.05"><h2>Your agent works with the lid shut</h2><p>Turn on “Awake on Lid Closed”, then shut your Mac. Your agent keeps working. On battery, the Mac sleeps at 10%.</p>
-          <div class="night-list" aria-hidden="true">
-            <div class="setting">Awake on Lid Closed<i class="mini on"></i></div>
-            <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i>Test on a phone</div>
-            <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i>Update the shipping cost</div>
-            <div class="task"><i class="tick"><svg class="i"><use href="#check"/></svg></i>Fix the cart total</div>
-          </div></div>
-        <div class="beat glass" data-from="5.68" data-to="6.5"><h2>Your tabs are saved if your Mac switches off</h2><p>Ocarina saves them while you work, so you keep them after a dead battery, a crash or a restart.</p></div>
-        <div class="beat glass reading" data-from="6.95" data-to="9.5"><h2>Open Ocarina and your tabs come back</h2><p>Continue each Claude chat from its last message. Other terminals show the text that was on screen.</p></div>
-      </div>
+    </div>
+    <div class="says">
+      <h2 class="say" data-name="tabs" data-side="left" data-from=".74" data-to="1.86"><span>Tabs name</span> <span>themselves</span></h2>
+      <h2 class="say" data-name="tasks" data-side="right" data-from="1.86" data-to="2.96"><span>See what’s</span> <span>finished</span></h2>
+      <h2 class="say" data-name="voice" data-from="2.94" data-to="3.9"><span>Speak</span> <span>to type</span></h2>
+      <h2 class="say" data-name="awake" data-side="left" data-from="4.1" data-to="5.25"><span>Awake on</span> <span>Lid Closed</span></h2>
+      <h2 class="say" data-name="shut" data-stack data-from="5.61" data-to="7.25"><span>Agent keeps</span> <span>working</span></h2>
+      <h2 class="say" data-name="back" data-from="8.65" data-to="99"><span>Your tabs</span> <span>come back</span></h2>
     </div>
   </div>
+  <i id="features"></i>
 </header>
-
-<section class="saved">
-  <div class="wrap">
-    <h2>Lid shut or switched off</h2>
-    <p class="sub">What happens to your tabs, chats and commands in each case.</p>
-    <div class="ways glass"><table>
-      <colgroup><col><col><col></colgroup>
-      <thead><tr><td></td><th scope="col"><img data-drift="-34" src="media/shut.webp" width="1300" height="501" alt="" loading="lazy">You shut the lid</th><th scope="col"><img data-drift="-70" src="media/off.webp" width="1300" height="989" alt="" loading="lazy">Your Mac switches off</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Tabs</th><td>Stay open</td><td>Open again in the same order</td></tr>
-        <tr><th scope="row">Claude chats</th><td>Keep running</td><td>Open again with the full conversation</td></tr>
-        <tr><th scope="row">Your files</th><td>Your agent keeps editing them</td><td>Finished edits are saved</td></tr>
-        <tr><th scope="row">Running commands</th><td>Keep running</td><td>Stop. Run them again</td></tr>
-        <tr><th scope="row">Setting</th><td>Turn on “Awake on Lid Closed”</td><td>None needed</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-
-<section class="steps" id="features">
-  <div class="wrap">
-    <h2>Pins, tasks and voice</h2>
-    <div class="scroll">
-      <div class="list">
-        <button data-step="pins" aria-current="true"><h3>Pin the tabs you use every day</h3><p><span>Drag a tab to the top, or press ⌘D. The tab becomes a tile with an icon and stays there when you reopen Ocarina.</span></p></button>
-        <button data-step="tasks" aria-current="false"><h3>See what your agent has finished</h3><p><span>The Tasks panel on the right shows each thing you asked for and the time your agent finished it.</span></p></button>
-        <button data-step="voice" aria-current="false"><h3>Speak instead of typing</h3><p><span>Press ⌘E, talk, then press Return to send. Ocarina matches your English accent and corrects misheard words.</span></p></button>
-      </div>
-      <div class="track"><div class="hold tilt"><div class="lit" data-lean>
-        <div class="light" aria-hidden="true"></div>
-        <div class="stage" data-win id="stepwin"></div>
-      </div></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="setup">
-  <div class="wrap">
-    <h2>Put your tabs on the left or the top</h2>
-    <p class="sub">You can change this in Settings, and hide the Tasks panel too. Try it below.</p>
-    <div class="dials">
-      <div>Tabs <span class="seg"><button data-tabs="left" aria-pressed="true">Left</button><button data-tabs="top" aria-pressed="false">Top</button></span></div>
-      <button class="sw" role="switch" aria-checked="true" data-flip="tasks">Tasks</button>
-    </div>
-    <div class="tilt"><div class="lit" data-lean>
-      <div class="light" aria-hidden="true"></div>
-      <div class="stage" data-win id="setwin"></div>
-    </div></div>
-  </div>
-</section>
-
-<section class="help">
-  <div class="wrap">
-    <h2>Help with pasting, errors and tab names</h2>
-    <div class="cards">
-      <article class="card glass" data-rise="26"><h3>Check commands before you paste them</h3><p>When you paste several lines, Ocarina shows them to you first. Press “Paste it” to continue.</p>
-        <div class="demo"><div class="sheetlet"><strong>About to paste</strong><pre>git pull
-npm install
-npm run dev</pre><div class="row" style="color:var(--soft)">This is 3 separate commands, not one.</div><div class="row"><span class="btn push">Cancel</span><span class="btn go">Paste it</span></div></div></div></article>
-      <article class="card glass" data-rise="58"><h3>Get an error explained</h3><p>When a command fails, press “Explain this”. Claude tells you what went wrong and what to type next.</p>
-        <div class="demo"><div class="sheetlet"><div class="row"><i class="red"></i><strong style="font-size:14px">That didn’t work.</strong><span class="btn go push">Explain this</span></div><pre style="margin-bottom:0">Port 3000 is already in use.
-
-<span style="font-family:var(--ui);font-size:14.5px;line-height:1.5">Your dev server is still running in another tab. Go to that tab, press Control C to stop it, then try again.</span></pre></div></div></article>
-      <article class="card full glass" data-rise="34"><div><h3>Get tabs you can tell apart</h3><p>Ocarina names each Claude chat after what you asked for and shows the project underneath. You can rename any tab.</p></div>
-        <div class="demo names">
-          <div><q>Fix the checkout page. The total doesn’t change when someone picks a different quantity.</q><svg class="i"><use href="#next"/></svg><div class="tab"><svg class="i"><use href="#todo"/></svg><div>Fix the cart total<small>Shop</small></div></div></div>
-          <div><q>The intro on my site sounds stiff. Make it sound like me.</q><svg class="i"><use href="#next"/></svg><div class="tab"><svg class="i"><use href="#todo"/></svg><div>Rewrite the intro<small>Portfolio</small></div></div></div>
-        </div></article>
-    </div>
-  </div>
-</section>
-
-<section class="keys">
-  <div class="wrap">
-    <div><h2>Shortcuts</h2><p class="sub">You can also use the buttons and menus.</p></div>
-    <dl class="glass">
-      <div><dt>Speak, then send</dt><dd>⌘E</dd></div><div><dt>Pin this tab</dt><dd>⌘D</dd></div>
-      <div><dt>New tab</dt><dd>⌘T</dd></div><div><dt>Close tab</dt><dd>⌘W</dd></div>
-      <div><dt>Show or hide tabs</dt><dd>⌃⌘S</dd></div><div><dt>Show or hide tasks</dt><dd>⌥⌘0</dd></div>
-      <div><dt>Clear the terminal</dt><dd>⌘K</dd></div><div><dt>Settings</dt><dd>⌘,</dd></div>
-    </dl>
-  </div>
-</section>
 
 <section class="wrap faq" id="questions">
   <h2>Questions</h2>
-  <div class="glass">
-    <details open><summary>Do I need to know how to code?<svg class="i"><use href="#plus"/></svg></summary><p>No. You tell your agent what you want in your own words, and it writes the code.</p></details>
-    <details><summary>Is it a real terminal?<svg class="i"><use href="#plus"/></svg></summary><p>Yes. It runs the same shell as the Terminal app, so your usual commands work.</p></details>
-    <details><summary>Does my agent work with the lid shut?<svg class="i"><use href="#plus"/></svg></summary><p>Yes, after you turn on “Awake on Lid Closed” at the bottom of the tabs panel. Your Mac stays awake until you quit Ocarina. On battery, it sleeps at 10%, so plug it in for long jobs.</p></details>
-    <details><summary>What happens if my Mac switches off?<svg class="i"><use href="#plus"/></svg></summary><p>Your tabs, your Claude chats and your agent’s finished edits are saved. Your agent stops while the Mac is off. Open Ocarina again and ask it to continue.</p></details>
-    <details><summary>What leaves my Mac?<svg class="i"><use href="#plus"/></svg></summary><p>Ocarina has no server and collects nothing. It uses your own Claude Code to name tabs and tasks and to explain errors, so that text goes to Claude under your account.</p></details>
-    <details><summary>Does it include Claude Code, Codex or Gemini?<svg class="i"><use href="#plus"/></svg></summary><p>No. You need your own agent and account. If an agent is missing, the start screen shows an Install button.</p></details>
-    <details><summary>Where does my voice go?<svg class="i"><use href="#plus"/></svg></summary><p>Your Mac turns your speech into text, and the recording stays on it. Apple’s on-device model corrects misheard words. If that model is off, Ocarina sends the text to your Claude Code to correct.</p></details>
-    <details><summary>How much does it cost?<svg class="i"><use href="#plus"/></svg></summary><p>Nothing. Ocarina is free and open source. You pay the company behind your agent for using the agent. If you like Ocarina, you can <a href="https://buymeacoffee.com/ocarina" style="color:var(--ink);text-decoration:underline">buy me a coffee</a>.</p></details>
+  <div>
+    <details><summary>Does my agent work with the lid shut?<svg class="i"><use href="#plus"/></svg></summary><p>Yes. Turn on “Awake on Lid Closed” first. On battery, the Mac sleeps at 10%.</p></details>
+    <details><summary>What if my Mac switches off?<svg class="i"><use href="#plus"/></svg></summary><p>Your tabs, Claude chats and finished edits are saved. A running command stops.</p></details>
+    <details><summary>Is Claude Code, Codex or Gemini included?<svg class="i"><use href="#plus"/></svg></summary><p>No. You use your own agent and account.</p></details>
+    <details><summary>What leaves my Mac?<svg class="i"><use href="#plus"/></svg></summary><p>Ocarina has no server. It uses your own Claude Code to name tabs and explain errors, and to correct speech if Apple’s on-device model is off. Voice recordings stay on your Mac.</p></details>
+    <details><summary>How much does it cost?<svg class="i"><use href="#plus"/></svg></summary><p>Ocarina is free and open source. You pay for your agent.</p></details>
   </div>
 </section>
 </main>
@@ -438,8 +257,8 @@ npm run dev</pre><div class="row" style="color:var(--soft)">This is 3 separate c
 <div class="light" aria-hidden="true"></div>
 <div class="end-cap">
   <div class="wrap">
-    <img data-drift="60" src="media/shut.webp" width="1300" height="501" alt="" loading="lazy">
-    <h2>Get Ocarina for your Mac</h2>
+    <img src="media/shut.webp" width="1300" height="501" alt="" loading="lazy">
+    <h2>Get Ocarina</h2>
     <p>Free and open source, macOS 14 and later</p>
     <a class="get big" href="https://github.com/VaibhavVishal07/Ocarina-Terminal/releases/latest/download/Ocarina-macOS-universal.zip">Download for Mac</a>
   </div>
@@ -454,11 +273,6 @@ npm run dev</pre><div class="row" style="color:var(--soft)">This is 3 separate c
 
 <template id="win"><div class="win" role="img" aria-label="The Ocarina window: pinned tabs and open chats on the left, a Claude Code chat in the middle, tasks on the right">
   <div class="bar"><b></b><b></b><b></b><svg class="i"><use href="#panel"/></svg><span>Fix the cart total</span><svg class="i"><use href="#panelr"/></svg></div>
-  <div class="strip">
-    <div class="tab sq"><svg class="i"><use href="#cart"/></svg></div><div class="tab sq"><svg class="i"><use href="#globe"/></svg></div><div class="tab sq"><svg class="i"><use href="#book"/></svg></div>
-    <div class="tab on"><svg class="i"><use href="#todo"/></svg>Fix the cart total</div><div class="tab"><svg class="i"><use href="#todo"/></svg>Rewrite the intro</div><div class="tab"><svg class="i"><use href="#shell"/></svg>Dev server</div><div class="tab"><svg class="i"><use href="#plus"/></svg></div>
-    <div class="tab end"><svg class="i"><use href="#laptop"/></svg></div><div class="tab"><svg class="i"><use href="#gear"/></svg></div>
-  </div>
   <div class="side">
     <svg class="mark" viewBox="0 0 390 70"><use href="#name"/></svg>
     <div class="pins"><div class="pin"><svg class="i"><use href="#cart"/></svg>Shop</div><div class="pin"><svg class="i"><use href="#globe"/></svg>Portfolio</div><div class="pin"><svg class="i"><use href="#book"/></svg>Recipes</div></div>
@@ -500,42 +314,6 @@ The total now updates as soon as the quantity changes. I also stopped the box fr
   var template = document.getElementById("win");
   document.querySelectorAll("[data-win]").forEach(function (stage) { stage.append(template.content.cloneNode(true)); });
 
-  // Three steps, one window. Scrolling picks the step, and so does pressing one.
-  var win = document.querySelector("#stepwin .win"), track = document.querySelector(".track");
-  var steps = [].slice.call(document.querySelectorAll("[data-step]")), now = "", timer;
-  function speak(on) {
-    clearInterval(timer);
-    var line = win.querySelector(".voice p");
-    win.dataset.voice = on ? "on" : "off";
-    line.textContent = "Listening…";
-    if (!on) return;
-    var words = "Now do the same for the shipping cost".split(" "), n = 0;
-    timer = setInterval(function () {
-      if (++n > words.length) return clearInterval(timer);
-      line.textContent = words.slice(0, n).join(" ");
-    }, 190);
-  }
-  function show(name) {
-    if (name === now) return;
-    now = name; win.dataset.look = name; speak(name === "voice");
-    steps.forEach(function (step) { step.setAttribute("aria-current", step.dataset.step === name); });
-  }
-  var wide = matchMedia("(min-width: 961px)");
-  function place() {
-    var box = track.getBoundingClientRect(), room = box.height - innerHeight * .8;
-    return Math.min(.999, Math.max(0, (innerHeight * .1 - box.top) / room));
-  }
-  function follow() { if (wide.matches) show(steps[Math.floor(place() * 3)].dataset.step); }
-  addEventListener("scroll", follow, { passive: true });
-  steps.forEach(function (step, index) {
-    step.addEventListener("click", function () {
-      if (!wide.matches) return show(step.dataset.step);
-      var box = track.getBoundingClientRect();
-      scrollTo({ top: scrollY + box.top - innerHeight * .1 + (box.height - innerHeight * .8) * (index + .5) / 3 });
-    });
-  });
-  show("pins"); follow();
-
   // The bar steps aside while you read down, and returns when you turn back.
   var nav = document.querySelector(".nav"), last = scrollY;
   addEventListener("scroll", function () {
@@ -544,90 +322,24 @@ The total now updates as soon as the quantity changes. I also stopped the box fr
     nav.classList.toggle("away", y > last && y > 160); last = y;
   }, { passive: true });
 
-  // Depth. The light sits furthest back and moves least, the words are in the
-  // middle, the windows are in front. Position comes from the scroll alone, so
-  // it runs backwards on the way up, and it is off for anyone who asked for less motion.
+  // Depth, for the part of the page below the laptop. Position comes from the
+  // scroll alone, and it is off for anyone who asked for less motion.
   var still = matchMedia("(prefers-reduced-motion: reduce)"), queued = false;
-  var panels = [].map.call(document.querySelectorAll(".lit"), function (lit) {
-    return { box: lit, light: lit.querySelector(".light"), win: lit.querySelector("#setwin") };
-  });
-  var close = document.querySelector(".close"), dawn = close.querySelector(".light"), last_word = close.querySelector(".end-cap");
+  var close = document.querySelector(".close"), dawn = close.querySelector(".light"), last_word = close.querySelector(".end-cap"), lights = document.querySelectorAll(".ambient i");
   function shift(node, y) { node.style.transform = y ? "translate3d(0," + Math.round(y * devicePixelRatio) / devicePixelRatio + "px,0)" : ""; }
-  var lights = document.querySelectorAll(".ambient i"), leans = document.querySelectorAll("[data-lean]"), cards = document.querySelectorAll("[data-rise]");
-  var drifts = document.querySelectorAll("[data-drift]");
-  function clear() {
-    leans.forEach(function (node) { node.style.transform = ""; }); panels.forEach(function (panel) { shift(panel.light, 0); if (panel.win) shift(panel.win, 0); }); shift(dawn, 0); shift(last_word, 0);
-  }
-  // Headings rise into place a word at a time.
-  if (!still.matches && "IntersectionObserver" in window) {
-    var watch = new IntersectionObserver(function (all) { all.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("now"); watch.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px" });
-    document.querySelectorAll("section h2, .end-cap h2").forEach(function (h2) {
-      var words = h2.textContent.split(" "); h2.setAttribute("aria-label", h2.textContent); h2.setAttribute("role", "heading"); h2.setAttribute("aria-level", "2"); h2.textContent = "";
-      words.forEach(function (word, i) { var w = document.createElement("span"), inner = document.createElement("span"); w.className = "w"; w.setAttribute("aria-hidden", "true"); inner.textContent = word; w.style.setProperty("--i", i); w.append(inner); h2.append(w, " "); });
-      h2.classList.add("said"); watch.observe(h2);
-    });
-  }
-  // Glass catches the pointer.
-  if (matchMedia("(hover: hover)").matches) document.querySelectorAll(".glass").forEach(function (pane) {
-    pane.addEventListener("pointermove", function (e) {
-      var box = pane.getBoundingClientRect(), x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
-      pane.style.setProperty("--gx", x * 100 + "%"); pane.style.setProperty("--gy", y * 100 + "%");
-    });
-  });
   function depth() {
     queued = false;
-    var off = still.matches, y = Math.max(0, scrollY), h = innerHeight, k = wide.matches ? 1 : .5;
-    if (off) return clear();
+    if (still.matches) { shift(dawn, 0); shift(last_word, 0); return; }
+    var y = Math.max(0, scrollY), h = innerHeight, end = close.getBoundingClientRect();
     lights[0].style.transform = "translate3d(0," + y * -.05 % h + "px,0)"; lights[1].style.transform = "translate3d(" + Math.sin(y / 1500) * 90 + "px," + Math.cos(y / 1900) * 160 + "px,0)";
-    // Glass panels lean back as they come in and stand up straight by the time they are read.
-    leans.forEach(function (node) {
-      var box = node.parentNode.getBoundingClientRect(); if (box.top > h * 1.3 || box.bottom < -200) return;
-      var in_ = Math.max(0, Math.min(1, (box.top - h * .18) / (h * .82)));
-      node.style.transform = in_ ? "translate3d(0," + in_ * 50 + "px," + in_ * -140 + "px) rotateX(" + in_ * 12 * k + "deg)" : "";
-    });
-    cards.forEach(function (node) {
-      var box = node.parentNode.getBoundingClientRect(); if (box.top > h * 1.4 || box.bottom < -200) return;
-      var at = Math.max(0, Math.min(1, (node.offsetTop + box.top - h * .42) / (h * .6)));
-      node.style.setProperty("--ry", at * node.dataset.rise * 2.2 * k + "px");
-    });
-    drifts.forEach(function (node) {
-      var box = node.parentNode.getBoundingClientRect(); if (box.top > h || box.bottom < -200) return;
-      shift(node, (box.top + box.height / 2 - h / 2) / h * node.dataset.drift * k);
-    });
-    panels.forEach(function (panel) {
-      var box = panel.box.getBoundingClientRect();
-      if (box.bottom < -100 || box.top > h + 100) return;
-      // -1 as it comes in at the bottom of the screen, 1 as it leaves at the top.
-      var at = Math.max(-1, Math.min(1, (h / 2 - box.top - box.height / 2) / ((h + box.height) / 2)));
-      if (!panel.win && wide.matches) at = place() * 2 - 1;
-      shift(panel.light, off ? 0 : at * box.height * .2);
-      if (panel.win) shift(panel.win, off ? 0 : at * -28 * k);
-    });
-    var end = close.getBoundingClientRect();
     if (end.top < h) {
       var left = Math.max(0, Math.min(1, (end.bottom - h) / end.height));
-      shift(dawn, off ? 0 : left * 220 * k); shift(last_word, off ? 0 : left * -90 * k);
+      shift(dawn, left * 160); shift(last_word, left * -70);
     }
   }
   function ask() { if (!queued) { queued = true; requestAnimationFrame(depth); } }
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); still.addEventListener("change", ask);
   depth();
-
-  // The same switches the app has.
-  var set = document.querySelector("#setwin .win");
-  document.querySelectorAll("[data-tabs]").forEach(function (button) {
-    if (button.tagName !== "BUTTON") return;
-    button.addEventListener("click", function () {
-      set.dataset.tabs = button.dataset.tabs;
-      button.parentNode.querySelectorAll("button").forEach(function (other) { other.setAttribute("aria-pressed", other === button); });
-    });
-  });
-  document.querySelectorAll("[data-flip]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var on = button.getAttribute("aria-checked") !== "true";
-      button.setAttribute("aria-checked", on); set.dataset[button.dataset.flip] = on ? "on" : "off";
-    });
-  });
 
   // GitHub counts the download but not how many people saw the page without
   // pressing. One press per visit is counted.
