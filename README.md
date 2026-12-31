@@ -1,13 +1,31 @@
 # ocarina-site
 
 The landing page for [Ocarina](https://github.com/VaibhavVishal07/Ocarina-Terminal),
-a macOS terminal you do not have to learn. It is served at
+a Mac terminal that keeps your agent working with the lid shut. It is served at
 https://get-ocarina.vercel.app/.
 
-One static file with no build step. Open `index.html` in a browser and that is
-the site. Pushing to `main` publishes it.
+A static page: `index.html`, plus `film.js` for the 3D laptop. Pushing to `main`
+publishes it. To look at it locally, serve the folder, because browsers will not
+load the laptop from a `file://` page:
 
-<img src="docs/fold.jpg" alt="The top of the page: the headline, the download button, the Ocarina name in dots, and the app window">
+```
+python3 -m http.server 5396
+```
+
+<img src="docs/fold.jpg" alt="The top of the page: the headline, the download button, and Ocarina open on a laptop">
+
+## The laptop
+
+`src/film.js` is one Three.js scene that the scroll position plays: the panels
+lift off, the lid shuts, the Mac switches off, everything comes back. The words
+are ordinary HTML beside it. Without WebGL, or with Reduce Motion on, the same
+words sit under a flat window instead.
+
+| After changing | Run, with the site served on :5396 |
+|---|---|
+| `src/film.js` | `DEPS=<a node_modules with three and esbuild> tools/build.sh` |
+| The app window | `OUT=<folder> node tools/screens.mjs`, then save `now`, `done` and `bare` to `media/` as WebP at 2880 wide, and at 1536 as `-s` |
+| The laptop's look | `OUT=<folder> node tools/stills.mjs`, then trim `shut` and `off` into `media/` |
 
 ## The window is drawn
 
@@ -17,7 +35,7 @@ from the Swift. Its glass is a real `backdrop-filter` over the blue behind it.
 
 | Where | What it does |
 |---|---|
-| Top of the page | Shows the whole app |
+| Top of the page | Shows the whole app, when the laptop can't be drawn |
 | Features | Zooms to the pins, the tasks or the voice bar as you scroll |
 | Settings | Moves the tabs and hides panels with the app's own switches |
 
